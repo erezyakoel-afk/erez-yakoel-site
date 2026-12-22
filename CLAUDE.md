@@ -54,4 +54,4 @@ There are no tests yet. Don't add test tooling without asking.
 
 ## Docs
 
-Requirements will live in `docs/requirements.md` (not added yet).
+Requirements will live in `docs/requirements.md` (not added yet). Read the relevant part before planning any feature.
