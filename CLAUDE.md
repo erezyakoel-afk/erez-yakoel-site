@@ -11,14 +11,18 @@ Bilingual personal mentoring website for Erez Yakoel.
 ## Commands
 
 - `npm run dev`: start the dev server (as an agent, use `npm run dev -- --background`)
-- `npm run build`: build the static site into `dist/`
+- `npm run build`: run `astro check` (type errors fail the build, including a text missing in one language), then build the static site into `dist/`
 - `npm run preview`: serve the built site locally
 
 ## Structure
 
 This is what exists now; it will grow.
 
-- `src/pages/`: pages, where each file becomes a route
+- `src/pages/`: pages, where each file becomes a route. `index.astro` only redirects `/` to the saved language, or to Hebrew
+- `src/pages/[locale]/`: the real pages; each file builds both `/he/...` and `/en/...`
+- `src/i18n/`: all visible text (`he.ts`, `en.ts`) and language helpers. `he.ts` defines the type that `en.ts` must match
+- `src/layouts/`: page layouts; `BaseLayout.astro` sets `lang`, `dir` and the title, and includes the language switch
+- `src/components/`: reusable components
 - `public/`: static files served as they are (favicons)
 
 ## Way of working
@@ -29,6 +33,7 @@ This is what exists now; it will grow.
 - Work only on the issue you were given. Don't build ahead into other features, even if the requirements mention them.
 - `docs/requirements.md` describes the full first release. The site is built in phases (GitHub milestones), so build only what the current issue asks. Where a page needs something from a later phase, leave a placeholder and say so.
 - If you notice something else that's needed, don't do it: suggest a new issue instead.
+- When a change affects the structure, commands or a decision, update CLAUDE.md and the docs in the same PR.
 
 ## Git rules
 
@@ -42,7 +47,7 @@ This is what exists now; it will grow.
 ## Code conventions
 
 - TypeScript in strict mode; no `any` without a reason.
-- Never hard-code visible text in components. All text will live in content files (the structure comes later).
+- Never hard-code visible text in components. All text lives in `src/i18n/he.ts` and `src/i18n/en.ts`.
 - Use CSS logical properties (`margin-inline-start`, not `margin-left`) so RTL and LTR both work.
 - Ask before adding any dependency.
 
