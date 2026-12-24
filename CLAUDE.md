@@ -26,6 +26,9 @@ This is what exists now; it will grow.
 - For any feature or multi-file change: read the relevant requirements, propose a short plan, and wait for the owner's OK before writing code.
 - Keep changes small: one branch and one PR per logical change.
 - The backlog is in GitHub Issues. Reference the issue in the PR (`Closes #N`).
+- Work only on the issue you were given. Don't build ahead into other features, even if the requirements mention them.
+- `docs/requirements.md` describes the full first release. The site is built in phases (GitHub milestones), so build only what the current issue asks. Where a page needs something from a later phase, leave a placeholder and say so.
+- If you notice something else that's needed, don't do it: suggest a new issue instead.
 
 ## Git rules
 
