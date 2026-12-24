@@ -1,0 +1,34 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { getDirection, getOtherLocale, getTexts, type Locale } from '../i18n';
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const otherLocale = getOtherLocale(locale);
+// Same page in the other language: keep the path after the language prefix.
+const pagePath = Astro.url.pathname.split('/').slice(2).join('/');
+---
+
+<a
+	href={getRelativeLocaleUrl(otherLocale, pagePath)}
+	lang={otherLocale}
+	dir={getDirection(otherLocale)}
+	hreflang={otherLocale}
+	data-language-switch={otherLocale}>{getTexts(locale).languageSwitch}</a
+>
+
+<script>
+	import { localeStorageKey } from '../i18n/storage';
+
+	const link = document.querySelector<HTMLAnchorElement>('[data-language-switch]');
+	link?.addEventListener('click', () => {
+		try {
+			localStorage.setItem(localeStorageKey, link.dataset.languageSwitch ?? '');
+		} catch {
+			// Storage can be blocked by the browser; the link still works.
+		}
+	});
+</script>

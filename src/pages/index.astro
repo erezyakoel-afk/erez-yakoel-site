@@ -1,16 +1,30 @@
 ---
+// Only redirects: to the language saved in the browser, or to the default language.
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { defaultLocale, getDirection, getTexts, locales } from '../i18n';
+import { localeStorageKey } from '../i18n/storage';
+
+const urls = Object.fromEntries(
+	locales.map((locale) => [locale, getRelativeLocaleUrl(locale, '')]),
+);
+const defaultUrl = getRelativeLocaleUrl(defaultLocale, '');
 ---
 
-<html lang="en">
+<!doctype html>
+<html lang={defaultLocale} dir={getDirection(defaultLocale)}>
 	<head>
 		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<title>{getTexts(defaultLocale).home.title}</title>
+		<script is:inline define:vars={{ urls, defaultUrl, localeStorageKey }}>
+			let saved = null;
+			try {
+				saved = localStorage.getItem(localeStorageKey);
+			} catch {
+				// Storage can be blocked by the browser; use the default language.
+			}
+			location.replace(Object.hasOwn(urls, saved) ? urls[saved] : defaultUrl);
+		</script>
+		<noscript><meta http-equiv="refresh" content={`0;url=${defaultUrl}`} /></noscript>
 	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+	<body></body>
 </html>
