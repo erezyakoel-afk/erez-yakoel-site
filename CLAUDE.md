@@ -63,3 +63,5 @@ There are no tests yet. Don't add test tooling without asking.
 ## Docs
 
 Requirements live in `docs/requirements.md`. Read the relevant part before planning any feature.
+
+`docs/tech-guidelines.md` is the human guide to the stack and Git workflow.
