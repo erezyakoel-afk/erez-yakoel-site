@@ -1,6 +1,6 @@
 # Tech guidelines
 
-How this project is built and how to work on it, for Erez as a human reader.
+How this project is built and how to work on it, for a human reader.
 Claude Code's own rules are in `CLAUDE.md`. The requirements are in `docs/requirements.md`.
 
 ## Stack
