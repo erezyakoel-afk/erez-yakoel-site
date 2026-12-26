@@ -11,60 +11,60 @@ Claude Code's own rules are in `CLAUDE.md`. The requirements are in `docs/requir
 
 ## Where things live
 
-| What | Where |
-| --- | --- |
-| Code and docs | GitHub repo `erez-yakoel-site` (public) |
-| Backlog | GitHub Issues |
-| Phases | GitHub Milestones ("Phase 1: Home page" and on) |
-| Built site (`dist/`) | Never in Git; the host builds it from `main` |
-| Secrets, `.env` files, contact leads | Never in Git |
+| What                                 | Where                                           |
+| ------------------------------------ | ----------------------------------------------- |
+| Code and docs                        | GitHub repo `erez-yakoel-site` (public)         |
+| Backlog                              | GitHub Issues                                   |
+| Phases                               | GitHub Milestones ("Phase 1: Home page" and on) |
+| Built site (`dist/`)                 | Never in Git; the host builds it from `main`    |
+| Secrets, `.env` files, contact leads | Never in Git                                    |
 
 ## The change cycle (one issue, one branch, one PR)
 
-| # | Step | Command or place |
-| --- | --- | --- |
-| 1 | Start from an up-to-date main | `git switch main`, then `git pull --prune` |
-| 2 | Install tools if `package.json` changed | `npm install` |
-| 3 | Start Claude Code fresh | `claude`, or `/clear` in an open session |
-| 4 | Give it one issue | "Work on issue #N ..." |
-| 5 | Review its plan; say OK or correct it | Claude Code |
-| 6 | It creates a branch | `feat/...`, `fix/...`, `chore/...` or `docs/...` |
-| 7 | It changes the files; review the diff | Claude Code, VS Code |
-| 8 | It checks the build | `npm run build` |
-| 9 | It commits | Conventional Commits, e.g. `feat: add language switch` |
-| 10 | It pushes the branch | `git push -u origin <branch>` |
-| 11 | It opens the PR, with "Closes #N" | `gh pr create` |
-| 12 | Review the PR on GitHub; comment if needed | PR page, Files changed |
-| 13 | Fixes go as new commits on the same branch | Claude Code |
-| 14 | Resolve all conversations | PR page |
-| 15 | Merge | **Squash and merge** (only Erez merges) |
-| 16 | GitHub closes the issue and deletes the branch | automatic |
-| 17 | Back to main and update | `git switch main`, then `git pull --prune` |
-| 18 | Delete the local branch | `git branch -D <branch>` (capital D, because squash gives a new commit ID) |
+| #   | Step                                           | Command or place                                                           |
+| --- | ---------------------------------------------- | -------------------------------------------------------------------------- |
+| 1   | Start from an up-to-date main                  | `git switch main`, then `git pull --prune`                                 |
+| 2   | Install tools if `package.json` changed        | `npm install`                                                              |
+| 3   | Start Claude Code fresh                        | `claude`, or `/clear` in an open session                                   |
+| 4   | Give it one issue                              | "Work on issue #N ..."                                                     |
+| 5   | Review its plan; say OK or correct it          | Claude Code                                                                |
+| 6   | It creates a branch                            | `feat/...`, `fix/...`, `chore/...` or `docs/...`                           |
+| 7   | It changes the files; review the diff          | Claude Code, VS Code                                                       |
+| 8   | It checks the build                            | `npm run build`                                                            |
+| 9   | It commits                                     | Conventional Commits, e.g. `feat: add language switch`                     |
+| 10  | It pushes the branch                           | `git push -u origin <branch>`                                              |
+| 11  | It opens the PR, with "Closes #N"              | `gh pr create`                                                             |
+| 12  | Review the PR on GitHub; comment if needed     | PR page, Files changed                                                     |
+| 13  | Fixes go as new commits on the same branch     | Claude Code                                                                |
+| 14  | Resolve all conversations                      | PR page                                                                    |
+| 15  | Merge                                          | **Squash and merge** (only Erez merges)                                    |
+| 16  | GitHub closes the issue and deletes the branch | automatic                                                                  |
+| 17  | Back to main and update                        | `git switch main`, then `git pull --prune`                                 |
+| 18  | Delete the local branch                        | `git branch -D <branch>` (capital D, because squash gives a new commit ID) |
 
 A "Decide:" issue with no code is closed with `gh issue close N --comment "Decided: ..."`.
 
 ## Undo: which command when
 
-| Situation | Command | Reaches GitHub? |
-| --- | --- | --- |
-| Edited a file, not added | `git restore <file>` (edit is lost for good) | No |
-| Added (staged), not committed | `git restore --staged <file>`, then `git restore <file>` | No |
-| Committed, not pushed | `git reset --soft HEAD~1` (keeps the change staged) | No |
-| Committed and pushed | `git revert HEAD` (new commit that undoes it), then push | At the next push |
-| A merged PR broke something | **Revert** button on the PR page, then merge that new PR | Yes, as a new PR |
+| Situation                     | Command                                                  | Reaches GitHub?  |
+| ----------------------------- | -------------------------------------------------------- | ---------------- |
+| Edited a file, not added      | `git restore <file>` (edit is lost for good)             | No               |
+| Added (staged), not committed | `git restore --staged <file>`, then `git restore <file>` | No               |
+| Committed, not pushed         | `git reset --soft HEAD~1` (keeps the change staged)      | No               |
+| Committed and pushed          | `git revert HEAD` (new commit that undoes it), then push | At the next push |
+| A merged PR broke something   | **Revert** button on the PR page, then merge that new PR | Yes, as a new PR |
 
 Rule of thumb: before pushing, rewrite freely. After pushing, only add new commits.
 Only `git push` sends to GitHub; `git pull` and `git fetch` bring from it. Everything else is local.
 
 ## npm commands
 
-| Command | What it does |
-| --- | --- |
-| `npm install` | Downloads the tools listed in `package.json` / `package-lock.json` into `node_modules/` |
-| `npm run dev` | Live development server; pages are built when opened |
-| `npm run build` | `astro check` (type errors, missing texts), then builds the site into `dist/` |
-| `npm run preview` | Serves `dist/` locally, as a host would |
+| Command           | What it does                                                                            |
+| ----------------- | --------------------------------------------------------------------------------------- |
+| `npm install`     | Downloads the tools listed in `package.json` / `package-lock.json` into `node_modules/` |
+| `npm run dev`     | Live development server; pages are built when opened                                    |
+| `npm run build`   | `astro check` (type errors, missing texts), then builds the site into `dist/`           |
+| `npm run preview` | Serves `dist/` locally, as a host would                                                 |
 
 Don't run `npm audit fix --force`: it can downgrade Astro. Security updates will come as Dependabot PRs.
 
@@ -77,14 +77,14 @@ Don't run `npm audit fix --force`: it can downgrade Astro. Security updates will
 
 ## Claude Code plugins
 
-| Plugin or command | Status | Why |
-| --- | --- | --- |
-| security-guidance | On, project scope | Security warnings on edits, review per turn and on commit, secret scan. Public repo, contact form later |
-| context7 | On | Current library docs (Astro 7) |
-| frontend-design | On | Design quality, for Phase 2. Must follow the design references |
-| playwright | Off until #6 | Browser checks. Runs an unpinned `@latest` version |
-| Built-in `/code-review`, `/simplify`, `/goal` | Use these | Replace the code-review, code-simplifier and ralph-loop plugins |
-| typescript-lsp, learning-output-style, claude-md-management, superpowers | Not installed | Low value here (`.astro` not covered), overlap with our process, or extra tokens |
+| Plugin or command                                                        | Status            | Why                                                                                                     |
+| ------------------------------------------------------------------------ | ----------------- | ------------------------------------------------------------------------------------------------------- |
+| security-guidance                                                        | On, project scope | Security warnings on edits, review per turn and on commit, secret scan. Public repo, contact form later |
+| context7                                                                 | On                | Current library docs (Astro 7)                                                                          |
+| frontend-design                                                          | On                | Design quality, for Phase 2. Must follow the design references                                          |
+| playwright                                                               | Off until #6      | Browser checks. Runs an unpinned `@latest` version                                                      |
+| Built-in `/code-review`, `/simplify`, `/goal`                            | Use these         | Replace the code-review, code-simplifier and ralph-loop plugins                                         |
+| typescript-lsp, learning-output-style, claude-md-management, superpowers | Not installed     | Low value here (`.astro` not covered), overlap with our process, or extra tokens                        |
 
 Connectors (Gmail, Drive and others) are disabled in this project. Enable one only for a task that needs it.
 

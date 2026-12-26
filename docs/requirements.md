@@ -20,27 +20,27 @@ Success: the site is live on its own domain, both languages are complete, the ex
 
 Erez works with anyone who manages people or processes, team leads and up by preference, and sometimes tech leads. The background behind it: 25 years leading development organizations of up to 150 people (RSA, Cellebrite, Fullpath) and a Kellogg MBA.
 
-| Visitor | What they want | Language |
-| --- | --- | --- |
-| VP R&D or development manager | A senior, independent thinking partner for people, budget and board questions | Hebrew mostly |
-| Team lead, or developer or tech lead moving into management | Help with the first 90 days and with managing people for the first time | Hebrew mostly |
-| Other managers: product managers, directors and VPs; support and customer-success leaders | Help leading people and processes | Hebrew mostly |
-| Company buyer (CEO, HR, VP) for a management team | A workshop or mentoring for their managers; credentials and proof | Hebrew or English |
-| LinkedIn follower or referral | More posts, a credibility check, a way to get in touch | Either |
-| Erez as site owner | Edit text, publish posts and testimonials, adjust the design, see leads | Both |
+| Visitor                                                                                   | What they want                                                                | Language          |
+| ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------- |
+| VP R&D or development manager                                                             | A senior, independent thinking partner for people, budget and board questions | Hebrew mostly     |
+| Team lead, or developer or tech lead moving into management                               | Help with the first 90 days and with managing people for the first time       | Hebrew mostly     |
+| Other managers: product managers, directors and VPs; support and customer-success leaders | Help leading people and processes                                             | Hebrew mostly     |
+| Company buyer (CEO, HR, VP) for a management team                                         | A workshop or mentoring for their managers; credentials and proof             | Hebrew or English |
+| LinkedIn follower or referral                                                             | More posts, a credibility check, a way to get in touch                        | Either            |
+| Erez as site owner                                                                        | Edit text, publish posts and testimonials, adjust the design, see leads       | Both              |
 
 ## Pages and content
 
 The first release has six page types, each in Hebrew and English. The services wording gets its own careful review before launch.
 
-| Page | Purpose | Main content |
-| --- | --- | --- |
-| Home | First impression and one clear next step | Promise line, short intro with photo, company logos, approach (3 points), the four tracks, short About, the best three or four testimonials, latest posts, intro-call button |
-| About | Personal trust | Path from developer to VP R&D, companies, MBA, mentoring experience, why mentoring, photo |
-| Mentoring | What is offered | Four tracks, each with who it is for and what the work looks like: personal mentoring, the move into management (first 90 days), thinking partner for VPs, workshops for management teams. No prices in this version |
-| Testimonials | Social proof | All testimonials, each with quote, initials and role |
-| Blog | Expertise in Erez's LinkedIn voice | Post list and single post page with image |
-| Contact | Capture the lead | Contact form, WhatsApp link, email and LinkedIn links |
+| Page         | Purpose                                  | Main content                                                                                                                                                                                                         |
+| ------------ | ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Home         | First impression and one clear next step | Promise line, short intro with photo, company logos, approach (3 points), the four tracks, short About, the best three or four testimonials, latest posts, intro-call button                                         |
+| About        | Personal trust                           | Path from developer to VP R&D, companies, MBA, mentoring experience, why mentoring, photo                                                                                                                            |
+| Mentoring    | What is offered                          | Four tracks, each with who it is for and what the work looks like: personal mentoring, the move into management (first 90 days), thinking partner for VPs, workshops for management teams. No prices in this version |
+| Testimonials | Social proof                             | All testimonials, each with quote, initials and role                                                                                                                                                                 |
+| Blog         | Expertise in Erez's LinkedIn voice       | Post list and single post page with image                                                                                                                                                                            |
+| Contact      | Capture the lead                         | Contact form, WhatsApp link, email and LinkedIn links                                                                                                                                                                |
 
 Every page also shares a header and footer with the language switch; the site has a privacy policy page and a 404 page.
 
@@ -48,12 +48,12 @@ Every page also shares a header and footer with the language switch; the site ha
 
 The look follows two references Erez picked. The Base44 prototype supplies structure and copy, not its look (indigo background, lime buttons).
 
-| Reference | What to take from it |
-| --- | --- |
-| [Danna Rachlin](https://www.dannarachlin.com/) (main) | Light, warm feel; one gold accent; large personal photos; rounded buttons; WhatsApp as a quick contact; Hebrew right-to-left done well |
-| [Tony Arad Felik](https://tonyaradfelik.com/) (second) | Same niche (former R&D Director mentoring tech managers); navy and gold palette; clear service blocks; credentials up front |
-| [Ofer Reshef](https://www.resheftraining.com/) (acceptable) | Hebrew site with a blog and an English version |
-| [Liron Porat](https://lironporat.co.il/) (content, not design) | The richness of content to grow toward in 1 to 2 years: lectures, workshops, courses, reviews |
+| Reference                                                      | What to take from it                                                                                                                   |
+| -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| [Danna Rachlin](https://www.dannarachlin.com/) (main)          | Light, warm feel; one gold accent; large personal photos; rounded buttons; WhatsApp as a quick contact; Hebrew right-to-left done well |
+| [Tony Arad Felik](https://tonyaradfelik.com/) (second)         | Same niche (former R&D Director mentoring tech managers); navy and gold palette; clear service blocks; credentials up front            |
+| [Ofer Reshef](https://www.resheftraining.com/) (acceptable)    | Hebrew site with a blog and an English version                                                                                         |
+| [Liron Porat](https://lironporat.co.il/) (content, not design) | The richness of content to grow toward in 1 to 2 years: lectures, workshops, courses, reviews                                          |
 
 Final colors, fonts and layout come out of the design step.
 
