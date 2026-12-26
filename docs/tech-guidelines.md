@@ -75,6 +75,19 @@ Don't run `npm audit fix --force`: it can downgrade Astro. Security updates will
 - To run a command yourself inside Claude Code, start it with `!` (e.g. `!git status`). Without `!`, Claude Code treats it as a request.
 - `gh` login lasts until about June 2027. If git or gh gives an authentication error, run `gh auth login`.
 
+## Claude Code plugins
+
+| Plugin or command | Status | Why |
+| --- | --- | --- |
+| security-guidance | On, project scope | Security warnings on edits, review per turn and on commit, secret scan. Public repo, contact form later |
+| context7 | On | Current library docs (Astro 7) |
+| frontend-design | On | Design quality, for Phase 2. Must follow the design references |
+| playwright | Off until #6 | Browser checks. Runs an unpinned `@latest` version |
+| Built-in `/code-review`, `/simplify`, `/goal` | Use these | Replace the code-review, code-simplifier and ralph-loop plugins |
+| typescript-lsp, learning-output-style, claude-md-management, superpowers | Not installed | Low value here (`.astro` not covered), overlap with our process, or extra tokens |
+
+Connectors (Gmail, Drive and others) are disabled in this project. Enable one only for a task that needs it.
+
 ## Safety nets
 
 - `main` is protected: changes only through a PR, all conversations resolved, no force-push.
