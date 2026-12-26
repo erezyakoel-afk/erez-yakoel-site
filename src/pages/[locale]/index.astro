@@ -1,6 +1,6 @@
 ---
-import { getLocalePaths, getTexts } from '../../i18n';
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getLocalePaths, getTexts } from "../../i18n";
+import BaseLayout from "../../layouts/BaseLayout.astro";
 
 export const getStaticPaths = getLocalePaths;
 
@@ -9,6 +9,6 @@ const { home } = getTexts(locale);
 ---
 
 <BaseLayout locale={locale} title={home.title}>
-	<h1>{home.title}</h1>
-	<p>{home.intro}</p>
+  <h1>{home.title}</h1>
+  <p>{home.intro}</p>
 </BaseLayout>
