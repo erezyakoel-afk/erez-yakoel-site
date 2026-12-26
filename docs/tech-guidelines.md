@@ -30,7 +30,7 @@ Claude Code's own rules are in `CLAUDE.md`. The requirements are in `docs/requir
 | 5   | Review its plan; say OK or correct it          | Claude Code                                                                |
 | 6   | It creates a branch                            | `feat/...`, `fix/...`, `chore/...` or `docs/...`                           |
 | 7   | It changes the files; review the diff          | Claude Code, VS Code                                                       |
-| 8   | It checks the build                            | `npm run build`                                                            |
+| 8   | It checks formatting, lint and the build       | `npm run format:check`, `npm run lint`, `npm run build`                    |
 | 9   | It commits                                     | Conventional Commits, e.g. `feat: add language switch`                     |
 | 10  | It pushes the branch                           | `git push -u origin <branch>`                                              |
 | 11  | It opens the PR, with "Closes #N"              | `gh pr create`                                                             |
@@ -59,14 +59,23 @@ Only `git push` sends to GitHub; `git pull` and `git fetch` bring from it. Every
 
 ## npm commands
 
-| Command           | What it does                                                                            |
-| ----------------- | --------------------------------------------------------------------------------------- |
-| `npm install`     | Downloads the tools listed in `package.json` / `package-lock.json` into `node_modules/` |
-| `npm run dev`     | Live development server; pages are built when opened                                    |
-| `npm run build`   | `astro check` (type errors, missing texts), then builds the site into `dist/`           |
-| `npm run preview` | Serves `dist/` locally, as a host would                                                 |
+| Command                | What it does                                                                            |
+| ---------------------- | --------------------------------------------------------------------------------------- |
+| `npm install`          | Downloads the tools listed in `package.json` / `package-lock.json` into `node_modules/` |
+| `npm run dev`          | Live development server; pages are built when opened                                    |
+| `npm run build`        | `astro check` (type errors, missing texts), then builds the site into `dist/`           |
+| `npm run preview`      | Serves `dist/` locally, as a host would                                                 |
+| `npm run format`       | Formats the whole repo with Prettier                                                    |
+| `npm run format:check` | Reports files that are not formatted, without changing them                             |
+| `npm run lint`         | Finds likely mistakes in the code with ESLint                                           |
 
 Don't run `npm audit fix --force`: it can downgrade Astro. Security updates will come as Dependabot PRs.
+
+## Formatting and linting
+
+- **Prettier** decides how code looks (spaces, quotes, line breaks), with its default style. Config: `.prettierrc.json`; skipped files: `.prettierignore`.
+- **ESLint** looks for likely mistakes, with the recommended rules only. Config: `eslint.config.js`.
+- Each has its Astro plugin, so `.astro` files are covered. Prettier and its plugin are pinned to exact versions, because a new version can change the formatting.
 
 ## Working with Claude Code
 
@@ -74,6 +83,17 @@ Don't run `npm audit fix --force`: it can downgrade Astro. Security updates will
 - One issue per session; `/clear` between issues.
 - To run a command yourself inside Claude Code, start it with `!` (e.g. `!git status`). Without `!`, Claude Code treats it as a request.
 - `gh` login lasts until about June 2027. If git or gh gives an authentication error, run `gh auth login`.
+
+## Claude Code hooks
+
+Hooks are scripts that Claude Code runs automatically. Ours are in `.claude/hooks/` and are switched on in `.claude/settings.json`.
+
+| Hook           | When                                 | What it does                                                               |
+| -------------- | ------------------------------------ | -------------------------------------------------------------------------- |
+| `block-env.js` | Before Claude edits or writes a file | Blocks `.env` and `.env.*`, except `.env.example`                          |
+| `format.js`    | After Claude edits or writes a file  | Formats that file with the Prettier in `node_modules/`; never downloads it |
+
+They cover Claude's edit and write tools, not shell commands or your own edits. For your own edits, run `npm run format`.
 
 ## Claude Code plugins
 
@@ -93,4 +113,4 @@ Connectors (Gmail, Drive and others) are disabled in this project. Enable one on
 - `main` is protected: changes only through a PR, all conversations resolved, no force-push.
 - Squash merge only: one commit per PR on main, easy to revert.
 - Claude Code never merges.
-- Coming in Phase 1: CI on every PR (#5), linting (#7), tests (#6).
+- Coming in Phase 1: CI on every PR (#5), tests (#6).

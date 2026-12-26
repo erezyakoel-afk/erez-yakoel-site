@@ -13,6 +13,8 @@ Bilingual personal mentoring website for Erez Yakoel.
 - `npm run dev`: start the dev server (as an agent, use `npm run dev -- --background`)
 - `npm run build`: run `astro check` (type errors fail the build, including a text missing in one language), then build the static site into `dist/`
 - `npm run preview`: serve the built site locally
+- `npm run format`: format the whole repo with Prettier; `npm run format:check` only reports
+- `npm run lint`: check the code with ESLint (recommended rules only)
 
 ## Structure
 
@@ -24,6 +26,7 @@ This is what exists now; it will grow.
 - `src/layouts/`: page layouts; `BaseLayout.astro` sets `lang`, `dir` and the title, and includes the language switch
 - `src/components/`: reusable components
 - `public/`: static files served as they are (favicons)
+- `.claude/hooks/`: scripts that `.claude/settings.json` runs around every Claude edit: `block-env.js` blocks `.env` files (except `.env.example`), `format.js` runs the installed Prettier on the edited file
 
 ## Way of working
 
@@ -40,7 +43,7 @@ This is what exists now; it will grow.
 - Never commit or push to `main` (it is protected).
 - Branch names start with `feat/`, `fix/`, `chore/` or `docs/`.
 - Commit messages follow Conventional Commits, e.g. `docs: add CLAUDE.md`.
-- Run `npm run build` before pushing; it must pass.
+- Run `npm run format:check`, `npm run lint` and `npm run build` before pushing; all must pass.
 - Open the PR with `gh pr create`, with a What / Why / How checked description.
 - Never merge PRs.
 
