@@ -27,6 +27,9 @@ This is what exists now; it will grow.
 - `src/components/`: reusable components
 - `public/`: static files served as they are (favicons)
 - `.claude/hooks/`: scripts that `.claude/settings.json` runs around every Claude edit: `block-env.js` blocks `.env` files (except `.env.example`), `format.js` runs the installed Prettier on the edited file
+- `.github/workflows/ci.yml`: CI; on every PR and push to `main` it runs `npm ci`, `format:check`, `lint` and `build`. Pin every action to a full commit SHA, with the version in a comment
+- `.github/dependabot.yml`: weekly update PRs for npm packages and GitHub Actions
+- `.nvmrc`: the Node version, used by nvm and by CI
 
 ## Way of working
 
@@ -43,7 +46,7 @@ This is what exists now; it will grow.
 - Never commit or push to `main` (it is protected).
 - Branch names start with `feat/`, `fix/`, `chore/` or `docs/`.
 - Commit messages follow Conventional Commits, e.g. `docs: add CLAUDE.md`.
-- Run `npm run format:check`, `npm run lint` and `npm run build` before pushing; all must pass.
+- Run `npm run format:check`, `npm run lint` and `npm run build` before pushing; all must pass. CI runs the same checks on the PR.
 - Open the PR with `gh pr create`, with a What / Why / How checked description.
 - Never merge PRs.
 
