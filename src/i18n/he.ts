@@ -45,7 +45,7 @@ export const he = {
           title: "ליווי אישי ומדויק",
           body: "עבודה אחד על אחד, בקצב שלך, על האתגרים שלך. בלי תוכנית גנרית ובלי מצגות.",
         },
-      ] as [Point, Point, Point],
+      ] satisfies [Point, Point, Point],
     },
     tracks: {
       heading: "איך נראית העבודה",
@@ -72,7 +72,7 @@ export const he = {
           audience: "לצוותי ניהול שרוצים לדבר באותה שפה",
           body: "יום עבודה אחד, ממוקד, עם צוות ההנהלה שלך. אנחנו מפרקים את מה שתקוע — תהליכי פיתוח, אחריות מול בעלות, שיחות שלא נעשות — ויוצאים עם החלטות כתובות ובעלים לכל אחת.",
         },
-      ] as [Track, Track, Track, Track],
+      ] satisfies [Track, Track, Track, Track],
     },
     about: {
       heading: "ניסיון שנבנה מלמטה למעלה.",
