@@ -5,7 +5,7 @@ Claude Code's own rules are in `CLAUDE.md`. The requirements are in `docs/requir
 
 ## Stack
 
-- **Astro** (static site), **TypeScript** in strict mode, Node 26 (via nvm), npm.
+- **Astro** (static site), **TypeScript** in strict mode, Node 26 (via nvm; the version is in `.nvmrc`), npm.
 - Hebrew (default, right-to-left) and English: URLs `/he/...` and `/en/...`; `/` redirects to the saved language, or Hebrew.
 - All visible text is in `src/i18n/he.ts` and `src/i18n/en.ts`. A text missing in one language fails the build.
 
@@ -36,7 +36,7 @@ Claude Code's own rules are in `CLAUDE.md`. The requirements are in `docs/requir
 | 11  | It opens the PR, with "Closes #N"              | `gh pr create`                                                             |
 | 12  | Review the PR on GitHub; comment if needed     | PR page, Files changed                                                     |
 | 13  | Fixes go as new commits on the same branch     | Claude Code                                                                |
-| 14  | Resolve all conversations                      | PR page                                                                    |
+| 14  | CI is green and all conversations are resolved | PR page                                                                    |
 | 15  | Merge                                          | **Squash and merge** (only Erez merges)                                    |
 | 16  | GitHub closes the issue and deletes the branch | automatic                                                                  |
 | 17  | Back to main and update                        | `git switch main`, then `git pull --prune`                                 |
@@ -69,13 +69,30 @@ Only `git push` sends to GitHub; `git pull` and `git fetch` bring from it. Every
 | `npm run format:check` | Reports files that are not formatted, without changing them                             |
 | `npm run lint`         | Finds likely mistakes in the code with ESLint                                           |
 
-Don't run `npm audit fix --force`: it can downgrade Astro. Security updates will come as Dependabot PRs.
+Don't run `npm audit fix --force`: it can downgrade Astro. Updates come as Dependabot PRs.
 
 ## Formatting and linting
 
 - **Prettier** decides how code looks (spaces, quotes, line breaks), with its default style. Config: `.prettierrc.json`; skipped files: `.prettierignore`.
 - **ESLint** looks for likely mistakes, with the recommended rules only. Config: `eslint.config.js`.
 - Each has its Astro plugin, so `.astro` files are covered. Prettier and its plugin are pinned to exact versions, because a new version can change the formatting.
+
+## CI and Dependabot
+
+**CI** (`.github/workflows/ci.yml`) runs on GitHub for every PR and every push to `main`. On a clean machine, with the Node version from `.nvmrc`, its `check` job runs:
+
+1. `npm ci`: installs exactly what `package-lock.json` lists
+2. `npm run format:check`
+3. `npm run lint`
+4. `npm run build`
+
+If a step fails, the PR shows a red `check`; open its details to see the error.
+
+CI blocks a merge only once it is required. Erez does this once, after the CI PR is merged: repo Settings, Rules, `protect-main`, turn on "Require status checks to pass" and add `check`.
+
+For security, CI has read-only access and no secrets, and every action is pinned to a full commit SHA, because a tag can be moved to other code.
+
+**Dependabot** (`.github/dependabot.yml`) checks weekly for new versions of npm packages and GitHub Actions, and opens PRs. Small npm updates come together in one PR; each major version gets its own. Review and merge them like any other PR. If a Prettier update fails `format:check`, run `npm run format` on that branch.
 
 ## Working with Claude Code
 
@@ -113,4 +130,5 @@ Connectors (Gmail, Drive and others) are disabled in this project. Enable one on
 - `main` is protected: changes only through a PR, all conversations resolved, no force-push.
 - Squash merge only: one commit per PR on main, easy to revert.
 - Claude Code never merges.
-- Coming in Phase 1: CI on every PR (#5), tests (#6).
+- CI checks every PR; Erez makes it required in the ruleset after the CI PR is merged.
+- Coming in Phase 1: tests (#6).
