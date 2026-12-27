@@ -24,7 +24,7 @@ This is what exists now; it will grow.
 - `src/pages/[locale]/`: the real pages; each file builds both `/he/...` and `/en/...`
 - `src/i18n/`: all visible text (`he.ts`, `en.ts`) and language helpers. `he.ts` defines the type that `en.ts` must match
 - `src/layouts/`: page layouts; `BaseLayout.astro` sets `lang`, `dir` and the title, and includes the language switch
-- `src/components/`: reusable components
+- `src/components/`: reusable components. `Placeholder.astro` marks content a later phase will add; `ButtonLink.astro` is disabled until it gets a `page`, so add `page` when the target page is built
 - `public/`: static files served as they are (favicons)
 - `.claude/hooks/`: scripts that `.claude/settings.json` runs around every Claude edit: `block-env.js` blocks `.env` files (except `.env.example`), `format.js` runs the installed Prettier on the edited file
 - `.github/workflows/ci.yml`: CI; on every PR and push to `main` it runs `npm ci`, `format:check`, `lint` and `build`. Pin every action to a full commit SHA, with the version in a comment

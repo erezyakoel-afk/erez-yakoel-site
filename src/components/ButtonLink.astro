@@ -1,0 +1,40 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import type { Locale } from "../i18n";
+
+interface Props {
+  locale: Locale;
+  label: string;
+  /** Path after the language prefix, e.g. "contact". Leave out until the page exists: the button is then disabled. */
+  page?: string;
+}
+
+const { locale, label, page } = Astro.props;
+---
+
+{page === undefined ? (
+  <a class="button" role="link" aria-disabled="true">
+    {label}
+  </a>
+) : (
+  <a class="button" href={getRelativeLocaleUrl(locale, page)}>
+    {label}
+  </a>
+)}
+
+<style>
+  .button {
+    display: inline-block;
+    padding: 0.6rem 1.2rem;
+    border-radius: 0.5rem;
+    background: #222;
+    color: #fff;
+    text-decoration: none;
+  }
+
+  .button[aria-disabled="true"] {
+    background: #e5e5e5;
+    color: #595959;
+    cursor: not-allowed;
+  }
+</style>
