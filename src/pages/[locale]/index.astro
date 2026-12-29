@@ -1,14 +1,117 @@
 ---
+import ButtonLink from "../../components/ButtonLink.astro";
+import Placeholder from "../../components/Placeholder.astro";
 import { getLocalePaths, getTexts } from "../../i18n";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
 export const getStaticPaths = getLocalePaths;
 
 const { locale } = Astro.params;
-const { home } = getTexts(locale);
+const { buttons, home } = getTexts(locale);
+const { hero, approach, tracks, about, testimonials, blog, cta } = home;
 ---
 
 <BaseLayout locale={locale} title={home.title}>
-  <h1>{home.title}</h1>
-  <p>{home.intro}</p>
+  <section>
+    <p>{hero.badge}</p>
+    <h1>{hero.promise}</h1>
+    <p>{hero.intro}</p>
+    <div class="buttons">
+      <ButtonLink locale={locale} label={buttons.bookCall} />
+      <ButtonLink locale={locale} label={buttons.exploreMentoring} />
+    </div>
+    <figure>
+      <Placeholder label={hero.photoPlaceholder} />
+      <figcaption>{hero.photoCaption}</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>{approach.heading}</h2>
+    <p>{approach.paragraph}</p>
+    <ul class="grid">
+      {approach.points.map((point) => (
+        <li>
+          <h3>{point.title}</h3>
+          <p>{point.body}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section>
+    <h2>{tracks.heading}</h2>
+    <p>{tracks.line}</p>
+    <ol class="grid">
+      {tracks.items.map((track, index) => (
+        <li>
+          <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+          <h3>{track.title}</h3>
+          <p>
+            <strong>{track.audience}</strong>
+          </p>
+          <p>{track.body}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section>
+    <h2>{about.heading}</h2>
+    <p>{about.paragraph1}</p>
+    <p>{about.paragraph2}</p>
+    <ButtonLink locale={locale} label={buttons.aboutErez} />
+  </section>
+
+  <section>
+    <h2>{testimonials.heading}</h2>
+    <Placeholder label={testimonials.placeholder} />
+  </section>
+
+  <section>
+    <h2>{blog.heading}</h2>
+    <Placeholder label={blog.placeholder} />
+  </section>
+
+  <section>
+    <h2>{cta.heading}</h2>
+    <p>{cta.text}</p>
+    <ButtonLink locale={locale} label={buttons.bookCall} />
+  </section>
 </BaseLayout>
+
+<style>
+  section {
+    margin-block: 3rem;
+  }
+
+  h1,
+  h2,
+  h3 {
+    line-height: 1.25;
+  }
+
+  figure {
+    margin-block: 2rem 0;
+    margin-inline: 0;
+    max-inline-size: 20rem;
+  }
+
+  figcaption {
+    margin-block-start: 0.5rem;
+  }
+
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1.5rem;
+    padding: 0;
+    list-style: none;
+  }
+</style>

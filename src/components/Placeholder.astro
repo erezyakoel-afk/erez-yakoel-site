@@ -1,0 +1,20 @@
+---
+// Marks content that a later phase will add.
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<p class="placeholder">{label}</p>
+
+<style>
+  .placeholder {
+    margin: 0;
+    padding: 2rem 1rem;
+    border: 2px dashed #767676;
+    color: #595959;
+    text-align: center;
+  }
+</style>
