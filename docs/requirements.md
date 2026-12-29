@@ -18,7 +18,7 @@ Success: the site is live on its own domain, both languages are complete, the ex
 
 ## Audience
 
-Erez works with anyone who manages people or processes, team leads and up by preference, and sometimes tech leads. The background behind it: 25 years leading development organizations of up to 150 people (RSA, Cellebrite, Fullpath) and a Kellogg MBA.
+Erez works with anyone who manages people or processes, team leads and up by preference, and sometimes tech leads. The background behind it: 25 years leading development organizations of up to 200 people (RSA, Cellebrite, Fullpath) and a Kellogg MBA.
 
 | Visitor                                                                                   | What they want                                                                | Language          |
 | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------- |
@@ -55,7 +55,7 @@ The look follows two references Erez picked. The Base44 prototype supplies struc
 | [Ofer Reshef](https://www.resheftraining.com/) (acceptable)    | Hebrew site with a blog and an English version                                                                                         |
 | [Liron Porat](https://lironporat.co.il/) (content, not design) | The richness of content to grow toward in 1 to 2 years: lectures, workshops, courses, reviews                                          |
 
-Final colors, fonts and layout come out of the design step.
+Chosen in the design step (#37): "Plum and gold", with plum tones taken from the portrait, one gold accent, a white background, soft rounded cards and the Assistant font in both languages. The exact values are in `src/styles/global.css`.
 
 ## Functional requirements
 

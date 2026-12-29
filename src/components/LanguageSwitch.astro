@@ -1,6 +1,7 @@
 ---
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { getDirection, getOtherLocale, getTexts, type Locale } from "../i18n";
+import Icon from "./Icon.astro";
 
 interface Props {
   locale: Locale;
@@ -19,8 +20,21 @@ const pagePath = Astro.url.pathname.split("/").slice(2).join("/");
   hreflang={otherLocale}
   data-language-switch={otherLocale}
 >
+  <Icon name="languages" size="small" />
   {getTexts(locale).languageSwitch}
 </a>
+
+<style>
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-block-size: 2.75rem;
+    font-size: var(--text-small);
+    font-weight: 600;
+    text-underline-offset: 0.3em;
+  }
+</style>
 
 <script>
   import { localeStorageKey } from "../i18n/storage";

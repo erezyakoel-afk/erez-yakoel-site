@@ -1,6 +1,9 @@
 ---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { Font } from "astro:assets";
 import LanguageSwitch from "../components/LanguageSwitch.astro";
-import { getDirection, type Locale } from "../i18n";
+import { getDirection, getTexts, type Locale } from "../i18n";
+import "../styles/global.css";
 
 interface Props {
   locale: Locale;
@@ -19,9 +22,15 @@ const { locale, title } = Astro.props;
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
+    <Font cssVariable="--font-assistant" />
   </head>
   <body>
-    <LanguageSwitch locale={locale} />
+    <header class="wrap">
+      <a class="name" href={getRelativeLocaleUrl(locale)}>
+        {getTexts(locale).home.title}
+      </a>
+      <LanguageSwitch locale={locale} />
+    </header>
     <main>
       <slot />
     </main>
@@ -29,12 +38,20 @@ const { locale, title } = Astro.props;
 </html>
 
 <style>
-  /* Basic and readable only; the real design comes in Phase 2. */
-  body {
-    max-inline-size: 60rem;
-    margin-inline: auto;
-    padding: 1rem;
-    font-family: system-ui, sans-serif;
-    line-height: 1.6;
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-block-size: clamp(4rem, 3.4rem + 2.6vw, 5.5rem);
+  }
+
+  .name {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    font-size: 1.375rem;
+    font-weight: 600;
+    text-decoration: none;
   }
 </style>
