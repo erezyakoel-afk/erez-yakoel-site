@@ -58,6 +58,18 @@ for (const locale of locales) {
       });
     }
 
+    test("the key numbers fit their columns on a 320 px wide screen", async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 320, height: 740 });
+      for (const { value, label } of home.hero.numbers) {
+        const overflow = await page
+          .getByText(`${value} ${label}`, { exact: true })
+          .evaluate((item) => item.scrollWidth - item.clientWidth);
+        expect(overflow).toBeLessThanOrEqual(0);
+      }
+    });
+
     test("shows the portrait", async ({ page }) => {
       const portrait = page.getByRole("img", {
         name: home.hero.photoAlt,
