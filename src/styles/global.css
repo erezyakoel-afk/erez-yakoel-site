@@ -1,0 +1,94 @@
+/* The design settings of the whole site. Change a value here and it changes everywhere. */
+:root {
+  /* Colors */
+  --color-background: #ffffff;
+  --color-tint: #f5f1f7; /* section background and number strip */
+  --color-ink: #2e2038; /* headings, and text on gold */
+  --color-text: #54485c; /* body text */
+  --color-plum: #4f3562; /* key numbers and emphasis */
+  --color-plum-deep: #3d2a4b; /* closing panel */
+  --color-plum-line: #5a436a; /* lines on the closing panel */
+  --color-on-plum: #ede4f2; /* text on the closing panel */
+  --color-gold: #e9b23f; /* main button */
+  --color-gold-hover: #dca22b;
+  --color-gold-light: #f3cb6b; /* headline underline */
+  --color-gold-line: #b07a12; /* icons */
+  --color-bronze: #7a5600; /* small gold text, dark enough to read */
+  --color-photo: #f4e8cc; /* warm light behind the portrait */
+  --color-border: #8a7a94;
+  --color-disabled: #e9e3ed;
+  --color-on-disabled: #5b4f63;
+
+  /* Text sizes: smallest on mobile, largest on desktop */
+  --text-small: 1.0625rem;
+  --text-body: 1.125rem;
+  --text-lead: clamp(1.125rem, 1.02rem + 0.46vw, 1.3125rem);
+  --text-card-title: clamp(1.5rem, 1.43rem + 0.33vw, 1.6875rem);
+  --text-heading: clamp(1.875rem, 1.58rem + 1.3vw, 2.625rem);
+  --text-headline: clamp(2.625rem, 1.99rem + 2.83vw, 4.25rem);
+
+  /* Spacing and shape */
+  --page-width: 70rem;
+  --page-margin: clamp(1.25rem, 0.96rem + 1.3vw, 2rem);
+  --section-space: clamp(
+    2.67rem,
+    1.89rem + 3.47vw,
+    4.67rem
+  ); /* vertical space between sections */
+  --radius-button: 1.625rem;
+  --radius-card: 1.75rem;
+  --radius-large: 2rem;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-assistant);
+  font-size: var(--text-body);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  color: var(--color-ink);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h1,
+h2 {
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--text-headline);
+  line-height: 1.1;
+}
+
+h2 {
+  font-size: var(--text-heading);
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+/* Centers content and keeps it off the screen edges. */
+.wrap {
+  box-sizing: border-box;
+  max-inline-size: var(--page-width);
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+}

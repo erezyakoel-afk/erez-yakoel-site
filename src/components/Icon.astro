@@ -1,0 +1,43 @@
+---
+import { icons, type IconName } from "../icons/lucide";
+
+// Decorative only, so screen readers skip it: the text beside it must carry the meaning.
+interface Props {
+  name: IconName;
+  /** "large" is the gold line icon; "small" sits inside text and takes its color. */
+  size?: "large" | "small";
+}
+
+const { name, size = "large" } = Astro.props;
+---
+
+<svg
+  class:list={["icon", size]}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  set:html={icons[name]}
+/>
+
+<style>
+  .icon {
+    display: block;
+    flex: none;
+  }
+
+  .large {
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    color: var(--color-gold-line);
+    stroke-width: 1.75;
+  }
+
+  .small {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    stroke-width: 2;
+  }
+</style>

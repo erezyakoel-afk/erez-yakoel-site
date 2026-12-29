@@ -33,6 +33,65 @@ for (const locale of locales) {
       }
     });
 
+    test("shows the key numbers", async ({ page }) => {
+      for (const { value, label } of home.hero.numbers) {
+        await expect(
+          page.getByText(`${value} ${label}`, { exact: true }),
+        ).toBeVisible();
+      }
+    });
+
+    for (const width of [360, 768, 1280]) {
+      test(`no key number is alone on a row at ${width} px`, async ({
+        page,
+      }) => {
+        await page.setViewportSize({ width, height: 900 });
+        const itemsPerRow = new Map<number, number>();
+        for (const { value, label } of home.hero.numbers) {
+          const box = await page
+            .getByText(`${value} ${label}`, { exact: true })
+            .boundingBox();
+          const top = Math.round(box?.y ?? -1);
+          itemsPerRow.set(top, (itemsPerRow.get(top) ?? 0) + 1);
+        }
+        expect(Math.min(...itemsPerRow.values())).toBeGreaterThan(1);
+      });
+    }
+
+    test("the key numbers fit their columns on a 320 px wide screen", async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 320, height: 740 });
+      for (const { value, label } of home.hero.numbers) {
+        const overflow = await page
+          .getByText(`${value} ${label}`, { exact: true })
+          .evaluate((item) => item.scrollWidth - item.clientWidth);
+        expect(overflow).toBeLessThanOrEqual(0);
+      }
+    });
+
+    test("shows the portrait", async ({ page }) => {
+      const portrait = page.getByRole("img", {
+        name: home.hero.photoAlt,
+        exact: true,
+      });
+      await expect(portrait).toBeVisible();
+      // A broken image is still "visible", but has no width of its own.
+      await expect
+        .poll(() =>
+          portrait.evaluate((img: HTMLImageElement) => img.naturalWidth),
+        )
+        .toBeGreaterThan(0);
+    });
+
+    test("fits a 360 px wide screen", async ({ page }) => {
+      await page.setViewportSize({ width: 360, height: 740 });
+      const width = await page.evaluate(
+        () => document.documentElement.scrollWidth,
+      );
+      expect(width).toBe(360);
+    });
+
     // The target pages don't exist yet. When a button gets its page, update this list.
     test("the disabled buttons lead nowhere", async ({ page }) => {
       // They keep role="link" for screen readers, but without href they are not real links.
@@ -49,3 +108,20 @@ for (const locale of locales) {
     });
   });
 }
+
+test("the font loads, and nothing comes from another site", async ({
+  page,
+  baseURL,
+}) => {
+  const urls: string[] = [];
+  page.on("request", (request) => urls.push(request.url()));
+  await page.goto("/he/", { waitUntil: "networkidle" });
+
+  const loadedFonts = await page.evaluate(async () => {
+    await document.fonts.ready;
+    return [...document.fonts].filter((font) => font.status === "loaded")
+      .length;
+  });
+  expect(loadedFonts).toBeGreaterThan(0);
+  expect(urls.filter((url) => new URL(url).origin !== baseURL)).toEqual([]);
+});
