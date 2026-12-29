@@ -33,10 +33,11 @@ export const he = {
       photoAlt: "ארז יקואל, בחולצת פולו סגולה ומשקפיים, על רקע שדה ירוק",
       numbers: [
         { value: "25", label: "שנות ניהול" },
+        { value: "100+", label: "אנשים שליוויתי" },
         { value: "200", label: "אנשים" },
         { value: "3", label: "יבשות" },
         { value: "Kellogg", label: "MBA" },
-      ] satisfies [KeyNumber, KeyNumber, KeyNumber, KeyNumber],
+      ] satisfies [KeyNumber, KeyNumber, KeyNumber, KeyNumber, KeyNumber],
     },
     approach: {
       heading: "ניהול הוא מקצוע. רוב האנשים לומדים אותו לבד.",
@@ -69,7 +70,7 @@ export const he = {
         {
           title: "המעבר לניהול",
           audience:
-            "למי שעובר מתפקיד מקצועי לתפקיד ניהולי — בפיתוח, במוצר, בתמיכה ובכל תחום אחר",
+            "למי שעובר מתפקיד מקצועי לתפקיד ניהולי: בפיתוח, במוצר, בתמיכה ובכל תחום אחר",
           body: "הרגע שבו כבר לא מספיק להיות הכי טוב במקצוע, וצריך להוביל אחרים. נבנה יחד את 90 הימים הראשונים: מה למדוד, את מי לפגוש, איך להוביל צוות ותיק, ואיך לשמור על עצמך בדרך.",
         },
         {

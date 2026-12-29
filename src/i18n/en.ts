@@ -19,6 +19,7 @@ export const en: Texts = {
         "Erez Yakoel in a purple polo shirt and glasses, with a green field behind him",
       numbers: [
         { value: "25", label: "years of leadership" },
+        { value: "100+", label: "people I've mentored" },
         { value: "200", label: "people" },
         { value: "3", label: "continents" },
         { value: "Kellogg", label: "MBA" },

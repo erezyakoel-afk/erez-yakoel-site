@@ -41,6 +41,23 @@ for (const locale of locales) {
       }
     });
 
+    for (const width of [360, 768, 1280]) {
+      test(`no key number is alone on a row at ${width} px`, async ({
+        page,
+      }) => {
+        await page.setViewportSize({ width, height: 900 });
+        const itemsPerRow = new Map<number, number>();
+        for (const { value, label } of home.hero.numbers) {
+          const box = await page
+            .getByText(`${value} ${label}`, { exact: true })
+            .boundingBox();
+          const top = Math.round(box?.y ?? -1);
+          itemsPerRow.set(top, (itemsPerRow.get(top) ?? 0) + 1);
+        }
+        expect(Math.min(...itemsPerRow.values())).toBeGreaterThan(1);
+      });
+    }
+
     test("shows the portrait", async ({ page }) => {
       const portrait = page.getByRole("img", {
         name: home.hero.photoAlt,

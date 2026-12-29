@@ -30,7 +30,11 @@
   /* Spacing and shape */
   --page-width: 70rem;
   --page-margin: clamp(1.25rem, 0.96rem + 1.3vw, 2rem);
-  --section-space: clamp(4rem, 2.83rem + 5.2vw, 7rem);
+  --section-space: clamp(
+    2.67rem,
+    1.89rem + 3.47vw,
+    4.67rem
+  ); /* vertical space between sections */
   --radius-button: 1.625rem;
   --radius-card: 1.75rem;
   --radius-large: 2rem;
