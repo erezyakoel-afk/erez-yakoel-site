@@ -21,6 +21,8 @@ export default defineConfig({
     command: `npm run build && npm run preview -- --port ${port} --ignore-lock`,
     url: `${baseURL}/he/`,
     reuseExistingServer: false,
+    // Hidden by default, but astro check prints its errors here.
+    stdout: "pipe",
     timeout: 120_000,
   },
 });
