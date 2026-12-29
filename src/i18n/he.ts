@@ -34,7 +34,7 @@ export const he = {
       numbers: [
         { value: "25", label: "שנות ניהול" },
         { value: "100+", label: "אנשים שליוויתי" },
-        { value: "200", label: "אנשים" },
+        { value: "200", label: "אנשים שהובלתי" },
         { value: "3", label: "יבשות" },
         { value: "Kellogg", label: "MBA" },
       ] satisfies [KeyNumber, KeyNumber, KeyNumber, KeyNumber, KeyNumber],
