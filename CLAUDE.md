@@ -15,6 +15,7 @@ Bilingual personal mentoring website for Erez Yakoel.
 - `npm run preview`: serve the built site locally
 - `npm run format`: format the whole repo with Prettier; `npm run format:check` only reports
 - `npm run lint`: check the code with ESLint (recommended rules only)
+- `npm run test:e2e`: build the site, serve it on port 4322 and run the Playwright tests against it. Needs `npx playwright install --only-shell chromium` once, and again after a Playwright update
 
 ## Structure
 
@@ -25,9 +26,10 @@ This is what exists now; it will grow.
 - `src/i18n/`: all visible text (`he.ts`, `en.ts`) and language helpers. `he.ts` defines the type that `en.ts` must match
 - `src/layouts/`: page layouts; `BaseLayout.astro` sets `lang`, `dir` and the title, and includes the language switch
 - `src/components/`: reusable components. `Placeholder.astro` marks content a later phase will add; `ButtonLink.astro` is disabled until it gets a `page`, so add `page` when the target page is built
+- `tests/e2e/`: Playwright end-to-end tests; the settings are in `playwright.config.ts`
 - `public/`: static files served as they are (favicons)
 - `.claude/hooks/`: scripts that `.claude/settings.json` runs around every Claude edit: `block-env.js` blocks `.env` files (except `.env.example`), `format.js` runs the installed Prettier on the edited file
-- `.github/workflows/ci.yml`: CI; on every PR and push to `main` it runs `npm ci`, `format:check`, `lint` and `build`. Pin every action to a full commit SHA, with the version in a comment
+- `.github/workflows/ci.yml`: CI; on every PR and push to `main` it runs `npm ci`, `format:check`, `lint`, `build` and `test:e2e`, and uploads the Playwright report and traces only if a test fails. Pin every action to a full commit SHA, with the version in a comment
 - `.github/dependabot.yml`: weekly update PRs for npm packages and GitHub Actions
 - `.nvmrc`: the Node version, used by nvm and by CI
 
@@ -46,7 +48,7 @@ This is what exists now; it will grow.
 - Never commit or push to `main` (it is protected).
 - Branch names start with `feat/`, `fix/`, `chore/` or `docs/`.
 - Commit messages follow Conventional Commits, e.g. `docs: add CLAUDE.md`.
-- Run `npm run format:check`, `npm run lint` and `npm run build` before pushing; all must pass. CI runs the same checks on the PR.
+- Run `npm run format:check`, `npm run lint`, `npm run build` and `npm run test:e2e` before pushing; all must pass. CI runs the same checks on the PR.
 - Open the PR with `gh pr create`, with a What / Why / How checked description.
 - Never merge PRs.
 
@@ -59,7 +61,10 @@ This is what exists now; it will grow.
 
 ## Testing
 
-There are no tests yet. Don't add test tooling without asking.
+- End-to-end tests use Playwright, in Chromium only for now, and run against the built site.
+- Read expected texts from `src/i18n/`; never copy strings into a test.
+- When a change affects what a visitor sees or does, update or add tests in the same PR.
+- Unit tests (Vitest) come later, when there is real logic to test. Don't add other test tooling without asking.
 
 ## Security
 

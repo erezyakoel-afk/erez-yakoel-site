@@ -21,26 +21,26 @@ Claude Code's own rules are in `CLAUDE.md`. The requirements are in `docs/requir
 
 ## The change cycle (one issue, one branch, one PR)
 
-| #   | Step                                           | Command or place                                                           |
-| --- | ---------------------------------------------- | -------------------------------------------------------------------------- |
-| 1   | Start from an up-to-date main                  | `git switch main`, then `git pull --prune`                                 |
-| 2   | Install tools if `package.json` changed        | `npm install`                                                              |
-| 3   | Start Claude Code fresh                        | `claude`, or `/clear` in an open session                                   |
-| 4   | Give it one issue                              | "Work on issue #N ..."                                                     |
-| 5   | Review its plan; say OK or correct it          | Claude Code                                                                |
-| 6   | It creates a branch                            | `feat/...`, `fix/...`, `chore/...` or `docs/...`                           |
-| 7   | It changes the files; review the diff          | Claude Code, VS Code                                                       |
-| 8   | It checks formatting, lint and the build       | `npm run format:check`, `npm run lint`, `npm run build`                    |
-| 9   | It commits                                     | Conventional Commits, e.g. `feat: add language switch`                     |
-| 10  | It pushes the branch                           | `git push -u origin <branch>`                                              |
-| 11  | It opens the PR, with "Closes #N"              | `gh pr create`                                                             |
-| 12  | Review the PR on GitHub; comment if needed     | PR page, Files changed                                                     |
-| 13  | Fixes go as new commits on the same branch     | Claude Code                                                                |
-| 14  | CI is green and all conversations are resolved | PR page                                                                    |
-| 15  | Merge                                          | **Squash and merge** (only Erez merges)                                    |
-| 16  | GitHub closes the issue and deletes the branch | automatic                                                                  |
-| 17  | Back to main and update                        | `git switch main`, then `git pull --prune`                                 |
-| 18  | Delete the local branch                        | `git branch -D <branch>` (capital D, because squash gives a new commit ID) |
+| #   | Step                                           | Command or place                                                            |
+| --- | ---------------------------------------------- | --------------------------------------------------------------------------- |
+| 1   | Start from an up-to-date main                  | `git switch main`, then `git pull --prune`                                  |
+| 2   | Install tools if `package.json` changed        | `npm install`                                                               |
+| 3   | Start Claude Code fresh                        | `claude`, or `/clear` in an open session                                    |
+| 4   | Give it one issue                              | "Work on issue #N ..."                                                      |
+| 5   | Review its plan; say OK or correct it          | Claude Code                                                                 |
+| 6   | It creates a branch                            | `feat/...`, `fix/...`, `chore/...` or `docs/...`                            |
+| 7   | It changes the files; review the diff          | Claude Code, VS Code                                                        |
+| 8   | It checks formatting, lint, build and tests    | `npm run format:check`, `npm run lint`, `npm run build`, `npm run test:e2e` |
+| 9   | It commits                                     | Conventional Commits, e.g. `feat: add language switch`                      |
+| 10  | It pushes the branch                           | `git push -u origin <branch>`                                               |
+| 11  | It opens the PR, with "Closes #N"              | `gh pr create`                                                              |
+| 12  | Review the PR on GitHub; comment if needed     | PR page, Files changed                                                      |
+| 13  | Fixes go as new commits on the same branch     | Claude Code                                                                 |
+| 14  | CI is green and all conversations are resolved | PR page                                                                     |
+| 15  | Merge                                          | **Squash and merge** (only Erez merges)                                     |
+| 16  | GitHub closes the issue and deletes the branch | automatic                                                                   |
+| 17  | Back to main and update                        | `git switch main`, then `git pull --prune`                                  |
+| 18  | Delete the local branch                        | `git branch -D <branch>` (capital D, because squash gives a new commit ID)  |
 
 A "Decide:" issue with no code is closed with `gh issue close N --comment "Decided: ..."`.
 
@@ -68,6 +68,7 @@ Only `git push` sends to GitHub; `git pull` and `git fetch` bring from it. Every
 | `npm run format`       | Formats the whole repo with Prettier                                                    |
 | `npm run format:check` | Reports files that are not formatted, without changing them                             |
 | `npm run lint`         | Finds likely mistakes in the code with ESLint                                           |
+| `npm run test:e2e`     | Builds the site and runs the end-to-end tests against it                                |
 
 Don't run `npm audit fix --force`: it can downgrade Astro. Updates come as Dependabot PRs.
 
@@ -77,6 +78,18 @@ Don't run `npm audit fix --force`: it can downgrade Astro. Updates come as Depen
 - **ESLint** looks for likely mistakes, with the recommended rules only. Config: `eslint.config.js`.
 - Each has its Astro plugin, so `.astro` files are covered. Prettier and its plugin are pinned to exact versions, because a new version can change the formatting.
 
+## Tests
+
+End-to-end tests open the built site in a real browser and check it as a visitor would. They use **Playwright**, in Chromium only for now. Tests are in `tests/e2e/`; the config is `playwright.config.ts`.
+
+- Once, and again after a Playwright update, download the browser: `npx playwright install --only-shell chromium`.
+- `npm run test:e2e` builds the site, serves it on port 4322 and runs the tests. A running dev server doesn't matter.
+- Expected texts come from `he.ts` and `en.ts`, so editing a text doesn't break a test.
+- After a failure, `npx playwright show-report` opens the report, with a trace (a step-by-step recording) and a video of each failed test.
+- Playwright is pinned to an exact version, because each version needs its own browser build.
+
+Unit tests with Vitest come later, when the site has real logic to test.
+
 ## CI and Dependabot
 
 **CI** (`.github/workflows/ci.yml`) runs on GitHub for every PR and every push to `main`. On a clean machine, with the Node version from `.nvmrc`, its `check` job runs:
@@ -85,8 +98,10 @@ Don't run `npm audit fix --force`: it can downgrade Astro. Updates come as Depen
 2. `npm run format:check`
 3. `npm run lint`
 4. `npm run build`
+5. `npx playwright install ...`: downloads only Chromium
+6. `npm run test:e2e`
 
-If a step fails, the PR shows a red `check`; open its details to see the error.
+If a step fails, the PR shows a red `check`; open its details to see the error. If a test failed, the run's Summary page also has a `playwright-report` file with the report and traces, kept for 7 days. Unzip it and run `npx playwright show-report <unzipped folder>/playwright-report`.
 
 CI blocks a merge only once it is required. Erez does this once, after the CI PR is merged: repo Settings, Rules, `protect-main`, turn on "Require status checks to pass" and add `check`.
 
@@ -119,7 +134,7 @@ They cover Claude's edit and write tools, not shell commands or your own edits. 
 | security-guidance                                                        | On, project scope | Security warnings on edits, review per turn and on commit, secret scan. Public repo, contact form later |
 | context7                                                                 | On                | Current library docs (Astro 7)                                                                          |
 | frontend-design                                                          | On                | Design quality, for Phase 2. Must follow the design references                                          |
-| playwright                                                               | Off until #6      | Browser checks. Runs an unpinned `@latest` version                                                      |
+| playwright                                                               | Off               | Not needed: the tests use `@playwright/test`. The plugin runs an unpinned `@latest` version             |
 | Built-in `/code-review`, `/simplify`, `/goal`                            | Use these         | Replace the code-review, code-simplifier and ralph-loop plugins                                         |
 | typescript-lsp, learning-output-style, claude-md-management, superpowers | Not installed     | Low value here (`.astro` not covered), overlap with our process, or extra tokens                        |
 
@@ -131,4 +146,4 @@ Connectors (Gmail, Drive and others) are disabled in this project. Enable one on
 - Squash merge only: one commit per PR on main, easy to revert.
 - Claude Code never merges.
 - CI checks every PR; Erez makes it required in the ruleset after the CI PR is merged.
-- Coming in Phase 1: tests (#6).
+- End-to-end tests run in CI on every PR.
