@@ -34,7 +34,7 @@ const splitHyphenated = (text: string) => text.split(/([a-z]+-[a-z]+)/i);
   </div>
 
   <section class="tint">
-    <div class="wrap space">
+    <div class="wrap work">
       <h2>{work.heading}</h2>
       <PointList points={work.points} icons={workIcons} />
     </div>
@@ -88,22 +88,26 @@ const splitHyphenated = (text: string) => text.split(/([a-z]+-[a-z]+)/i);
   .opening {
     display: grid;
     gap: 2rem;
-    padding-block: 1rem calc(var(--section-space) * 0.8);
+    padding-block: 1rem calc(var(--section-space) * 0.4);
   }
 
   .opening-text {
     display: grid;
-    gap: clamp(1.25rem, 1.06rem + 0.87vw, 1.75rem);
+    gap: clamp(0.75rem, 0.65rem + 0.43vw, 1rem);
   }
 
   .story {
     display: grid;
-    gap: 1.25rem;
-    padding-block-end: var(--section-space);
+    gap: 0.75rem;
+    padding-block-end: calc(var(--section-space) * 0.6);
   }
 
   .story p {
-    max-inline-size: 47.5rem;
+    max-inline-size: 56.25rem;
+  }
+
+  .work {
+    padding-block: calc(var(--section-space) * 0.6);
   }
 
   .tint {
