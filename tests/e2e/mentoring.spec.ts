@@ -49,6 +49,20 @@ for (const locale of locales) {
       });
     }
 
+    for (const { width, sideBySide } of [
+      { width: 360, sideBySide: false },
+      { width: 1280, sideBySide: true },
+    ]) {
+      test(`the detail labels are ${sideBySide ? "beside" : "above"} their values at ${width} px`, async ({
+        page,
+      }) => {
+        await page.setViewportSize({ width, height: 900 });
+        const label = await page.getByRole("term").first().boundingBox();
+        const value = await page.getByRole("definition").first().boundingBox();
+        expect(label?.y === value?.y).toBe(sideBySide);
+      });
+    }
+
     test("shows how we start, in order", async ({ page }) => {
       const section = page.locator("section").filter({
         has: page.getByRole("heading", {
