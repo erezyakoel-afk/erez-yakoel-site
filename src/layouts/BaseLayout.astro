@@ -11,6 +11,18 @@ interface Props {
 }
 
 const { locale, title } = Astro.props;
+const { buttons, home, nav } = getTexts(locale);
+
+// Only pages that exist. `page` is the path after the language prefix.
+const links = [
+  { page: "", label: nav.home },
+  { page: "about", label: buttons.aboutErez },
+];
+const currentPage = Astro.url.pathname
+  .split("/")
+  .slice(2)
+  .filter(Boolean)
+  .join("/");
 ---
 
 <!doctype html>
@@ -27,22 +39,37 @@ const { locale, title } = Astro.props;
   <body>
     <header class="wrap">
       <a class="name" href={getRelativeLocaleUrl(locale)}>
-        {getTexts(locale).home.title}
+        {home.title}
       </a>
+      <nav>
+        {links.map(({ page, label }) => (
+          <a
+            href={getRelativeLocaleUrl(locale, page)}
+            aria-current={page === currentPage ? "page" : undefined}
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
       <LanguageSwitch locale={locale} />
     </header>
     <main>
       <slot />
     </main>
+    <footer class="wrap">
+      <p>{home.hero.photoCaption}</p>
+    </footer>
   </body>
 </html>
 
 <style>
   header {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
+    gap: 0 2rem;
+    padding-block: 0.5rem;
     min-block-size: clamp(4rem, 3.4rem + 2.6vw, 5.5rem);
   }
 
@@ -53,5 +80,46 @@ const { locale, title } = Astro.props;
     font-size: 1.375rem;
     font-weight: 600;
     text-decoration: none;
+  }
+
+  nav {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    font-size: var(--text-small);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+
+  nav a[aria-current="page"] {
+    box-shadow: inset 0 -3px var(--color-gold-line);
+  }
+
+  footer {
+    padding-block: 1.5rem;
+    font-size: var(--text-small);
+  }
+
+  /* On phones the name has its own row, and the links and the language switch share the next one. */
+  @media (width < 40rem) {
+    .name {
+      flex-basis: 100%;
+    }
+  }
+
+  @media (width >= 40rem) {
+    nav {
+      margin-inline-start: auto;
+    }
   }
 </style>

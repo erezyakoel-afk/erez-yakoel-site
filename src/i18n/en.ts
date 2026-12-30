@@ -3,6 +3,9 @@ import type { Texts } from "./he";
 // A text missing here, or missing in he.ts, is a type error.
 export const en: Texts = {
   languageSwitch: "עברית",
+  nav: {
+    home: "Home",
+  },
   buttons: {
     bookCall: "Book an intro call",
     exploreMentoring: "Explore mentoring",
@@ -89,6 +92,102 @@ export const en: Texts = {
     cta: {
       heading: "Ready to talk?",
       text: "A 30-minute intro call, no commitment. Together we'll see whether and how I can help.",
+    },
+  },
+  about: {
+    opening: {
+      heading: "A manager who mentors managers.",
+      subheading:
+        "25 years leading R&D organizations: VP R&D at Fullpath, LocalizeOS and Cellebrite, and head of RSA's Israel site. Alongside these roles, since 2021 I've mentored managers through the Growthspace platform.",
+    },
+    story: [
+      "I started as a software developer in 1996. For years I was the fastest coder in the room, and then I moved into management. My first discovery was that what got me there, solving problems on my own, was exactly what I had to stop doing.",
+      "Since then I've led teams and organizations of five to 200 people, in Israel and abroad, in startups and large companies. I went through two acquisitions and an IPO, built R&D organizations from scratch, took products from beta to scale, and replaced technologies as systems grew.",
+      "In recent years I found that the work I love most is helping others grow and build their ability to lead. That's what I do here.",
+    ],
+    work: {
+      heading: "How I work",
+      points: [
+        {
+          title: "People first, then processes",
+          body: "Most problems that reach me look like process problems. Almost always, there's a conversation underneath that hasn't happened yet.",
+        },
+        {
+          title: "Questions before answers",
+          body: "I ask until we both understand the real problem, and only then we build a solution that fits you.",
+        },
+        {
+          title: "One step every session",
+          body: "Every session ends with at least one concrete thing to do, and at the next one we look at what happened.",
+        },
+      ],
+    },
+    path: {
+      heading: "My path",
+      items: [
+        {
+          years: "2024–2026",
+          role: "VP R&D",
+          company: "Fullpath",
+          body: "An AI-powered data and customer-experience platform for the North American car industry. I led an AI-first shift in the products and in how we build them (AI-SDLC), which doubled engineering velocity.",
+        },
+        {
+          years: "2021–today",
+          role: "Independent mentor",
+          company: "via Growthspace",
+          body: "Alongside my other roles: mentoring managers from many companies, matched with me through the Growthspace mentoring platform.",
+        },
+        {
+          years: "2021–2024",
+          role: "VP R&D",
+          company: "LocalizeOS",
+          body: "An AI conversation engine for real estate. I took the product from beta to hundreds of users, with teams in Israel and abroad.",
+        },
+        {
+          years: "2018–2021",
+          role: "VP R&D",
+          company: "Cellebrite",
+          body: "Led up to 150 R&D people in Israel, Ukraine and Romania, and the product lines for data extraction, reverse engineering and forensics.",
+        },
+        {
+          years: "2014–2018",
+          role: "Israel site lead, and Head of Engineering, Fraud & Risk Intelligence division",
+          company: "RSA Security",
+          body: "Led all of engineering (development, architecture, QA, DevOps and SaaS operations), about 200 people across three sites, and was a member of the division's executive team.",
+        },
+        {
+          years: "2009–2014",
+          role: "R&D Senior Manager",
+          company: "RSA Security",
+          body: "Owned all SaaS products with a team of 40 engineers, and built a new product from scratch.",
+        },
+        {
+          years: "1996–2008",
+          role: "Developer to R&D director",
+          company: "Cyota, Mercado, Verint, Milestone",
+          body: "Architecture, enterprise products, security and fraud detection.",
+        },
+      ],
+    },
+    education: {
+      heading: "Education",
+      items: [
+        {
+          title: "MBA",
+          school: "Kellogg-Recanati International Executive MBA",
+          years: "2001–2002",
+        },
+        {
+          title: "BSc in Computer Engineering, Cum Laude",
+          school: "Technion, Israel Institute of Technology",
+          years: "1991–1995",
+        },
+        {
+          title: "Mentor Training Program",
+          school: "The Mentoring & Leadership Institute",
+          years: "2024",
+        },
+      ],
     },
   },
 };
