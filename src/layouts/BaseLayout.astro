@@ -17,6 +17,7 @@ const { buttons, home, nav } = getTexts(locale);
 const links = [
   { page: "", label: nav.home },
   { page: "about", label: buttons.aboutErez },
+  { page: "mentoring", label: nav.mentoring },
 ];
 const currentPage = Astro.url.pathname
   .split("/")
@@ -110,9 +111,10 @@ const currentPage = Astro.url.pathname
     font-size: var(--text-small);
   }
 
-  /* On phones the name has its own row, and the links and the language switch share the next one. */
+  /* On phones the links move below the name and the language switch, to a row of their own. */
   @media (width < 40rem) {
-    .name {
+    nav {
+      order: 1;
       flex-basis: 100%;
     }
   }

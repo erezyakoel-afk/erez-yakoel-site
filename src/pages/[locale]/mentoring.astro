@@ -1,0 +1,134 @@
+---
+import CtaPanel from "../../components/CtaPanel.astro";
+import PointList from "../../components/PointList.astro";
+import TrackSummary from "../../components/TrackSummary.astro";
+import { getLocalePaths, getTexts } from "../../i18n";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export const getStaticPaths = getLocalePaths;
+
+const { locale } = Astro.params;
+const { mentoring, nav } = getTexts(locale);
+const { opening, labels, trackDetails, start } = mentoring;
+---
+
+<BaseLayout locale={locale} title={nav.mentoring}>
+  <div class="wrap opening">
+    <h1>{opening.heading}</h1>
+    <p class="lead">{opening.intro}</p>
+  </div>
+
+  <div class="tint">
+    <ul class="wrap space-tight tracks">
+      {trackDetails.map(({ format, length, included }, index) => (
+        <li class="track">
+          <div>
+            <TrackSummary locale={locale} index={index} heading="h2" />
+          </div>
+          <dl>
+            <div>
+              <dt>{labels.format}</dt>
+              <dd>{format}</dd>
+            </div>
+            <div>
+              <dt>{labels.length}</dt>
+              <dd>{length}</dd>
+            </div>
+            <div>
+              <dt>{labels.included}</dt>
+              <dd>
+                <ul class="included">
+                  {included.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          </dl>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <section class="wrap space-tight">
+    <h2>{start.heading}</h2>
+    <PointList points={start.steps} />
+  </section>
+
+  <CtaPanel locale={locale} />
+</BaseLayout>
+
+<style>
+  .opening {
+    display: grid;
+    gap: clamp(0.75rem, 0.65rem + 0.43vw, 1rem);
+    padding-block: 1rem calc(var(--section-space) * 0.6);
+  }
+
+  .opening p {
+    max-inline-size: 47.5rem;
+  }
+
+  .tint {
+    background: var(--color-tint);
+  }
+
+  .tracks {
+    display: grid;
+    gap: clamp(1rem, 0.8rem + 0.87vw, 1.5rem);
+    margin-block: 0;
+    list-style: none;
+  }
+
+  .track {
+    display: grid;
+    gap: 1.5rem clamp(2rem, -0.25rem + 4.7vw, 4.5rem);
+    padding: clamp(1.5rem, 1.1rem + 1.74vw, 2.5rem);
+    border-radius: var(--radius-card);
+    background: var(--color-background);
+  }
+
+  dl {
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+    margin: 0;
+    padding-block-start: 1.5rem;
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  dt {
+    color: var(--color-ink);
+    font-weight: 700;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .included {
+    margin: 0;
+    padding-inline-start: 1.25rem;
+  }
+
+  .included li::marker {
+    color: var(--color-gold-line);
+  }
+
+  @media (width >= 48rem) {
+    .opening {
+      padding-block-start: 2.5rem;
+    }
+
+    .track {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    }
+
+    dl {
+      padding-block-start: 0;
+      padding-inline-start: clamp(1.5rem, -0.25rem + 3.6vw, 2.5rem);
+      border-block-start: none;
+      border-inline-start: 1px solid var(--color-border);
+    }
+  }
+</style>

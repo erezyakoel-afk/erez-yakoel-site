@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { getTexts, locales } from "../../src/i18n";
 
 for (const locale of locales) {
-  const { about, buttons, home } = getTexts(locale);
+  const { about, buttons, home, mentoring } = getTexts(locale);
 
   test.describe(`Home page in ${locale}`, () => {
     test.beforeEach(async ({ page }) => {
@@ -103,15 +103,25 @@ for (const locale of locales) {
       ).toBeVisible();
     });
 
+    test("the Mentoring button opens the Mentoring page", async ({ page }) => {
+      await page
+        .getByRole("main")
+        .getByRole("link", { name: buttons.exploreMentoring, exact: true })
+        .click();
+      await expect(page).toHaveURL(new RegExp(`/${locale}/mentoring/?$`));
+      await expect(
+        page.getByRole("heading", {
+          level: 1,
+          name: mentoring.opening.heading,
+        }),
+      ).toBeVisible();
+    });
+
     // The target pages don't exist yet. When a button gets its page, update this list.
     test("the disabled buttons lead nowhere", async ({ page }) => {
       // They keep role="link" for screen readers, but without href they are not real links.
       const disabled = page.getByRole("link", { disabled: true });
-      await expect(disabled).toHaveText([
-        buttons.bookCall,
-        buttons.exploreMentoring,
-        buttons.bookCall,
-      ]);
+      await expect(disabled).toHaveText([buttons.bookCall, buttons.bookCall]);
       for (const button of await disabled.all()) {
         await expect(button).not.toHaveAttribute("href");
       }

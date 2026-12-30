@@ -1,10 +1,10 @@
 ---
 import ButtonLink from "../../components/ButtonLink.astro";
 import CtaPanel from "../../components/CtaPanel.astro";
-import Icon from "../../components/Icon.astro";
 import Placeholder from "../../components/Placeholder.astro";
 import PointList from "../../components/PointList.astro";
 import Portrait from "../../components/Portrait.astro";
+import TrackSummary from "../../components/TrackSummary.astro";
 import { getLocalePaths, getTexts } from "../../i18n";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
@@ -19,12 +19,6 @@ const [firstWord, ...otherWords] = hero.promise.split(" ");
 
 // In the same order as the texts.
 const pointIcons = ["network", "chart-line", "target"] as const;
-const trackIcons = [
-  "messages-square",
-  "signpost",
-  "lightbulb",
-  "users-round",
-] as const;
 ---
 
 <BaseLayout locale={locale} title={home.title}>
@@ -39,6 +33,7 @@ const trackIcons = [
         <ButtonLink
           locale={locale}
           label={buttons.exploreMentoring}
+          page="mentoring"
           variant="second"
         />
       </div>
@@ -73,12 +68,9 @@ const trackIcons = [
       <h2>{tracks.heading}</h2>
       <p class="lead tracks-line">{tracks.line}</p>
       <ul class="cards">
-        {tracks.items.map((track, index) => (
+        {tracks.items.map((_, index) => (
           <li>
-            <Icon name={trackIcons[index]} />
-            <h3>{track.title}</h3>
-            <p class="audience">{track.audience}</p>
-            <p>{track.body}</p>
+            <TrackSummary locale={locale} index={index} heading="h3" />
           </li>
         ))}
       </ul>
@@ -191,20 +183,6 @@ const trackIcons = [
     padding: clamp(1.5rem, 1.1rem + 1.74vw, 2.5rem);
     border-radius: var(--radius-card);
     background: var(--color-background);
-  }
-
-  .cards h3 {
-    margin-block-start: 1.125rem;
-    font-size: var(--text-card-title);
-    line-height: 1.25;
-  }
-
-  .audience {
-    margin-block: 0.5rem 1rem;
-    color: var(--color-bronze);
-    font-size: var(--text-small);
-    font-weight: 600;
-    line-height: 1.5;
   }
 
   .about {

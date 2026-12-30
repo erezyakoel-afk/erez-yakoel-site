@@ -5,6 +5,7 @@ export const en: Texts = {
   languageSwitch: "עברית",
   nav: {
     home: "Home",
+    mentoring: "Mentoring",
   },
   buttons: {
     bookCall: "Book an intro call",
@@ -186,6 +187,79 @@ export const en: Texts = {
           title: "Mentor Training Program",
           school: "The Mentoring & Leadership Institute",
           years: "2024",
+        },
+      ],
+    },
+  },
+  mentoring: {
+    opening: {
+      heading: "Four ways to work together.",
+      intro:
+        "Every track starts with an intro call, where we work out together what's going on for you and what fits.",
+    },
+    labels: {
+      format: "Format",
+      length: "Length",
+      included: "What's included",
+    },
+    // In the order of home.tracks.items, which holds each track's title, audience and body.
+    trackDetails: [
+      {
+        format:
+          "A session every one to two weeks, on Zoom or in person in central Israel",
+        length: "2 to 12 months, no commitment",
+        included: [
+          "A 60-minute one-on-one session",
+          "A personal plan with measurable goals",
+          "Work on real cases from your day",
+        ],
+      },
+      {
+        format: "6 sessions",
+        length: "3 months",
+        included: [
+          "A structured 90-day plan",
+          "Practice for hard conversations",
+          "Tools for performance and feedback",
+          "WhatsApp support between sessions",
+        ],
+      },
+      {
+        format: "A monthly session, on Zoom or in person",
+        length: "Ongoing, for as long as it helps",
+        included: [
+          "A 90-minute session",
+          "Strategic challenges as they happen",
+          "An outside view of your organization's structure",
+          "A sounding board before big decisions",
+        ],
+      },
+      {
+        format: "In person, at your office or offsite",
+        length:
+          "2 hours of prep, a workshop day and a follow-up meeting after 60 days",
+        included: [
+          "A short diagnosis with the manager first",
+          "A full workshop day, up to 12 people",
+          "Written decisions and a work plan",
+          "A follow-up meeting after 60 days",
+        ],
+      },
+    ],
+    start: {
+      heading: "How we start",
+      steps: [
+        {
+          title: "Intro call",
+          body: "30 minutes, no commitment. We understand the challenge and the goal.",
+        },
+        {
+          title: "Working together",
+          body: "Regular sessions, with clear tasks in between.",
+        },
+        {
+          title: "Checking in along the way",
+          body: "At set points we stop and look together at what works and what to improve.",
         },
       ],
     },
