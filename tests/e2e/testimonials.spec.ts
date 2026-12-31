@@ -101,6 +101,25 @@ for (const locale of locales) {
       expect(width).toBe(360);
     });
 
+    // Around the width where the header links move to their own row.
+    for (const width of [360, 640, 671, 672]) {
+      test(`the language switch is beside the name at ${width} px`, async ({
+        page,
+      }) => {
+        await page.setViewportSize({ width, height: 740 });
+        const header = page.getByRole("banner");
+        const name = await header
+          .getByRole("link", { name: home.title, exact: true })
+          .boundingBox();
+        const languageLink = await header
+          .getByRole("link", { name: languageSwitch, exact: true })
+          .boundingBox();
+        const middle = (box: typeof name) =>
+          box ? box.y + box.height / 2 : NaN;
+        expect(Math.abs(middle(name) - middle(languageLink))).toBeLessThan(5);
+      });
+    }
+
     test("the language switch stays on the Testimonials page", async ({
       page,
     }) => {
