@@ -127,6 +127,16 @@ Hooks are scripts that Claude Code runs automatically. Ours are in `.claude/hook
 
 They cover Claude's edit and write tools, not shell commands or your own edits. For your own edits, run `npm run format`.
 
+## Claude Code skills
+
+A skill is a written procedure that Claude Code follows when a task matches it, or when you type its name. Ours are in `.claude/skills/`.
+
+| Skill       | When                                 | What it does                                                                                                        |
+| ----------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| `/add-page` | A new page, in Hebrew and in English | Goes from the approved texts file to the PR: plan, texts, page, links, tests, checks. Waits for your OK on the plan |
+
+Example: "Work on issue #N (Contact page). The texts are in ~/Downloads/contact-texts.md." To change the procedure, edit `SKILL.md` in the skill's folder.
+
 ## Claude Code plugins
 
 | Plugin or command                                                        | Status            | Why                                                                                                     |
