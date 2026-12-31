@@ -1,0 +1,57 @@
+---
+import { Image } from "astro:assets";
+import portrait from "../assets/erez-portrait.jpg";
+import { getTexts, type Locale } from "../i18n";
+
+// The photo of Erez with its caption, for the top of a page (it loads with priority).
+interface Props {
+  locale: Locale;
+}
+
+const { hero } = getTexts(Astro.props.locale).home;
+---
+
+<figure>
+  <div class="photo">
+    <Image
+      src={portrait}
+      alt={hero.photoAlt}
+      width={880}
+      height={1080}
+      fit="cover"
+      widths={[320, 440, 640, 880]}
+      sizes="(width >= 30rem) 440px, calc(100vw - 2.5rem)"
+      priority
+    />
+  </div>
+  <figcaption>{hero.photoCaption}</figcaption>
+</figure>
+
+<style>
+  figure {
+    inline-size: 100%;
+    max-inline-size: 27.5rem;
+    margin: 0;
+  }
+
+  /* The photo's white sky takes this warm color, so its edge stays visible on the white page. */
+  .photo {
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: var(--radius-large);
+    background: var(--color-photo);
+  }
+
+  .photo img {
+    display: block;
+    inline-size: 100%;
+    block-size: clamp(21.25rem, 16.4rem + 21.7vw, 33.75rem);
+    object-fit: cover;
+    mix-blend-mode: multiply;
+  }
+
+  figcaption {
+    margin-block-start: 0.875rem;
+    font-size: 1rem;
+  }
+</style>

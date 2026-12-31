@@ -22,10 +22,10 @@ Bilingual personal mentoring website for Erez Yakoel.
 This is what exists now; it will grow.
 
 - `src/pages/`: pages, where each file becomes a route. `index.astro` only redirects `/` to the saved language, or to Hebrew
-- `src/pages/[locale]/`: the real pages; each file builds both `/he/...` and `/en/...`
+- `src/pages/[locale]/`: the real pages; each file builds both `/he/...` and `/en/...`. `index.astro` is Home, `about.astro` is About
 - `src/i18n/`: all visible text (`he.ts`, `en.ts`) and language helpers. `he.ts` defines the type that `en.ts` must match
-- `src/layouts/`: page layouts; `BaseLayout.astro` sets `lang`, `dir`, the title and the font, and includes the header with the language switch
-- `src/components/`: reusable components. `Placeholder.astro` marks content a later phase will add; `ButtonLink.astro` is disabled until it gets a `page`, so add `page` when the target page is built; `Icon.astro` draws a decorative icon
+- `src/layouts/`: page layouts; `BaseLayout.astro` sets `lang`, `dir`, the title and the font, and includes the header (navigation and language switch) and the footer. When a page is added, add it to `links` there
+- `src/components/`: reusable components. `Placeholder.astro` marks content a later phase will add; `ButtonLink.astro` is disabled until it gets a `page`, so add `page` when the target page is built; `Icon.astro` draws a decorative icon. `Portrait.astro`, `PointList.astro` and `CtaPanel.astro` are shared by Home and About
 - `src/styles/global.css`: the design settings (colors, sizes, spacing) as CSS variables, and the base styles. Change the look here, and use the variables in components
 - `src/icons/`: the Lucide icons as inline SVG shapes, with their license. Add icons here, not as a dependency
 - `src/assets/`: images that Astro optimizes, and the self-hosted Assistant font with its license (set up in `astro.config.mjs`). Strip all metadata from a photo before adding it

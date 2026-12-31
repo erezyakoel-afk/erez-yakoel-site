@@ -14,10 +14,26 @@ interface Track {
   body: string;
 }
 
+interface Job {
+  years: string;
+  role: string;
+  company: string;
+  body: string;
+}
+
+interface Study {
+  title: string;
+  school: string;
+  years: string;
+}
+
 // Hebrew text. Its shape defines the Texts type that every language must match.
 // Lists have a fixed length, so an item missing in one language is a type error.
 export const he = {
   languageSwitch: "English",
+  nav: {
+    home: "בית",
+  },
   buttons: {
     bookCall: "לקביעת שיחת היכרות",
     exploreMentoring: "לשירותי המנטורינג",
@@ -103,6 +119,102 @@ export const he = {
     cta: {
       heading: "מוכנים לשיחה?",
       text: "שיחת היכרות של 30 דקות, בלי התחייבות. נבין יחד אם ואיך אני יכול לעזור.",
+    },
+  },
+  about: {
+    opening: {
+      heading: "מנהל שמלווה מנהלים.",
+      subheading:
+        "25 שנה בהובלת ארגוני פיתוח: סמנכ״ל פיתוח בפולפאת׳, ב־LocalizeOS ובסלברייט, ומנהל האתר הישראלי של RSA. במקביל, מאז 2021 אני מלווה מנהלים כמנטור דרך פלטפורמת Growthspace.",
+    },
+    story: [
+      "התחלתי כמפתח תוכנה ב־1996. במשך שנים הייתי מי שכותב קוד הכי מהר בחדר, ואז עברתי לנהל. הגילוי הראשון היה שמה שהביא אותי לשם, לפתור בעיות לבד, הוא בדיוק מה שהייתי צריך להפסיק לעשות.",
+      "מאז הובלתי צוותים וארגונים של חמישה ועד 200 איש, בארץ ובחו״ל, בסטארטאפים ובתאגידים. עברתי שתי רכישות והנפקה, בניתי ארגוני פיתוח מאפס, הובלתי מוצרים מבטא ועד קנה מידה, והחלפתי טכנולוגיות כשהמערכת גדלה.",
+      "בשנים האחרונות גיליתי שהעבודה שאני הכי אוהב היא לעזור לאחרים להתפתח ולבנות את היכולת לנהל. את זה אני עושה כאן.",
+    ] satisfies [string, string, string],
+    work: {
+      heading: "איך אני עובד",
+      points: [
+        {
+          title: "קודם אנשים, אחר כך תהליכים",
+          body: "רוב הבעיות שמגיעות אליי נראות כמו בעיית תהליך. כמעט תמיד מתחתיהן יש שיחה שעוד לא התקיימה.",
+        },
+        {
+          title: "שאלות לפני תשובות",
+          body: "אני שואל עד שמבינים יחד מה הבעיה האמיתית, ורק אז בונים פתרון שמתאים לך.",
+        },
+        {
+          title: "צעד אחד בכל פגישה",
+          body: "כל פגישה נגמרת בלפחות דבר אחד קונקרטי לעשות, ובפגישה הבאה בודקים יחד מה קרה.",
+        },
+      ] satisfies [Point, Point, Point],
+    },
+    path: {
+      heading: "המסלול שלי",
+      items: [
+        {
+          years: "2024–2026",
+          role: "סמנכ״ל פיתוח",
+          company: "Fullpath",
+          body: "פלטפורמת נתונים וחוויית לקוח מבוססת AI לתעשיית הרכב בצפון אמריקה. הובלתי מעבר לגישת AI-first, במוצרים ובתהליך הפיתוח (AI-SDLC), שהכפיל את קצב הפיתוח.",
+        },
+        {
+          years: "2021 עד היום",
+          role: "מנטור עצמאי",
+          company: "דרך Growthspace",
+          body: "במקביל לתפקידים האחרים: ליווי מנהלים מחברות שונות, שמגיעים אליי דרך פלטפורמת המנטורינג Growthspace.",
+        },
+        {
+          years: "2021–2024",
+          role: "סמנכ״ל פיתוח",
+          company: "LocalizeOS",
+          body: "מנוע שיחה מבוסס AI לנדל״ן. הובלתי את המוצר מבטא למאות משתמשים, עם צוותים בארץ ובחו״ל.",
+        },
+        {
+          years: "2018–2021",
+          role: "סמנכ״ל פיתוח",
+          company: "Cellebrite",
+          body: "הובלת עד 150 אנשי פיתוח בישראל, באוקראינה וברומניה, וקווי המוצרים של חילוץ מידע, הנדסה לאחור ופורנזיקה.",
+        },
+        {
+          years: "2014–2018",
+          role: "מנהל האתר בישראל וראש ההנדסה, חטיבת Fraud & Risk Intelligence",
+          company: "RSA Security",
+          body: "הובלתי את כל ההנדסה (פיתוח, ארכיטקטורה, QA, DevOps ותפעול SaaS), כ־200 איש בשלושה אתרים, והייתי חבר בהנהלת החטיבה.",
+        },
+        {
+          years: "2009–2014",
+          role: "מנהל פיתוח בכיר",
+          company: "RSA Security",
+          body: "אחריות על כל מוצרי ה־SaaS עם צוות של 40 מהנדסים, ובניית מוצר חדש מאפס.",
+        },
+        {
+          years: "1996–2008",
+          role: "ממפתח ועד דירקטור פיתוח",
+          company: "Cyota, Mercado, Verint, Milestone",
+          body: "ארכיטקטורה, מוצרי ארגון, אבטחה וזיהוי הונאות.",
+        },
+      ] satisfies [Job, Job, Job, Job, Job, Job, Job],
+    },
+    education: {
+      heading: "השכלה",
+      items: [
+        {
+          title: "MBA",
+          school: "Kellogg-Recanati International Executive MBA",
+          years: "2001–2002",
+        },
+        {
+          title: "BSc בהנדסת מחשבים, בהצטיינות",
+          school: "הטכניון",
+          years: "1991–1995",
+        },
+        {
+          title: "הכשרת מנטורים",
+          school: "המכון למנטורינג ומנהיגות",
+          years: "2024",
+        },
+      ] satisfies [Study, Study, Study],
     },
   },
 };
