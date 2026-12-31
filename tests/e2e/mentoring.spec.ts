@@ -110,6 +110,26 @@ for (const locale of locales) {
       expect(new Set(tops).size).toBe(1);
     });
 
+    test("the header links stay on a 360 px wide screen with the text at 200%", async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 360, height: 740 });
+      await page.addStyleTag({ content: "html { font-size: 200%; }" });
+
+      const links = page.getByRole("navigation").getByRole("link");
+      const edges = await links.evaluateAll((items) =>
+        items.map((item) => {
+          const { left, right } = item.getBoundingClientRect();
+          return { left, right };
+        }),
+      );
+      expect(edges.length).toBeGreaterThan(0);
+      for (const { left, right } of edges) {
+        expect(left).toBeGreaterThanOrEqual(0);
+        expect(right).toBeLessThanOrEqual(360);
+      }
+    });
+
     test("the language switch stays on the Mentoring page", async ({
       page,
     }) => {
