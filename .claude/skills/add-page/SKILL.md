@@ -1,6 +1,6 @@
 ---
 name: add-page
-description: Add a new page to the site in Hebrew and English - texts, page file, header link, tests and checks. Use when an issue or the owner asks for a new page, such as Contact, Testimonials or the privacy policy. Not for single blog posts, or for changing the content of an existing page.
+description: Add a new page to the site in Hebrew and English - texts, page file, header link, tests and checks. Use when an issue or the owner asks for a new page, such as Contact, Testimonials or the privacy policy. Not for the 404 page, for single blog posts, or for changing the content of an existing page.
 ---
 
 # Add a bilingual page
@@ -17,7 +17,7 @@ Before writing anything, read the newest similar page and its test, and follow t
 1. Read the issue, the page's row and FRs in `docs/requirements.md`, and the approved texts file.
 2. Texts come only from the owner. If the file, a language or a single text (including labels and alt text) is missing, ask. Never write or translate a text yourself. If something in the file looks wrong, ask; don't correct it.
 3. Show a short plan and wait for the owner's OK. Include:
-   - the page's path and its header label in both languages, or that it stays out of the header
+   - the page's path and its header label in both languages. If it stays out of the header, where visitors reach it from, e.g. a footer link
    - how the header will look on a phone: at 360 px, three links fit on one row, but a fourth drops to a second row in English
    - its sections, and which shared components each one uses
    - what gets a placeholder because it belongs to a later phase
@@ -41,7 +41,7 @@ Before writing anything, read the newest similar page and its test, and follow t
 
 ## 4. Links
 
-1. Add the page to `links` in `src/layouts/BaseLayout.astro`, if the plan puts it in the header.
+1. Add the page to `links` in `src/layouts/BaseLayout.astro`, if the plan puts it in the header. Otherwise add the link the plan names. Every page needs at least one link to it.
 2. Find the buttons that were waiting for this page: `grep -rn "<ButtonLink" -A5 src`. Give each one `page="<page>"`.
 
 ## 5. Tests
@@ -50,6 +50,7 @@ Before writing anything, read the newest similar page and its test, and follow t
    - the title and every text on the page
    - lists in the right order
    - the language switch staying on this page
+   - the link that leads to this page, if it isn't in the header
    - no sideways scrolling at 360 px
 2. Update the tests that the new page changes:
    - a new header link: in `about.spec.ts`, the list of links and the clicks that follow it; in `mentoring.spec.ts`, the test that the links fit on one row. If they no longer do, change that test only after the owner approved the new header
@@ -61,11 +62,12 @@ Before writing anything, read the newest similar page and its test, and follow t
 2. Look at screenshots of the page in both languages at 360, 768 and 1280 px. Read the Hebrew closely for the problems listed below.
 3. Compare the existing pages with their "before" screenshots. Only the planned changes, such as the new header link, may differ.
 4. Update `CLAUDE.md`: the page, and any new shared component.
-5. Run `format:check`, `lint`, `build` and `test:e2e`, then `/code-review`. Fix real problems and run the checks again.
+5. Run `format:check`, `lint`, `build` and `test:e2e`, then commit on the branch. Commit before the review, because it can miss new files that Git doesn't track yet.
+6. Run `/code-review`. Fix real problems, run the checks again and commit.
 
 ## 7. Finish
 
-Commit, push and open the PR with "Closes #N", as `CLAUDE.md` describes. In the PR and to the owner, name every text that differs from the texts file, every placeholder, and anything left for a separate issue.
+Push and open the PR with "Closes #N", as `CLAUDE.md` describes. In the PR and to the owner, name every text that differs from the texts file, every placeholder, and anything left for a separate issue.
 
 ## Known problems
 

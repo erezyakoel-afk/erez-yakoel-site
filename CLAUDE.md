@@ -32,7 +32,7 @@ This is what exists now; it will grow.
 - `tests/e2e/`: Playwright end-to-end tests; the settings are in `playwright.config.ts`
 - `public/`: static files served as they are (favicons)
 - `.claude/hooks/`: scripts that `.claude/settings.json` runs around every Claude edit: `block-env.js` blocks `.env` files (except `.env.example`), `format.js` runs the installed Prettier on the edited file
-- `.claude/skills/add-page/`: the procedure for adding a page in both languages. Follow it for every new page, and update it when the procedure changes
+- `.claude/skills/add-page/`: the procedure for adding a page in both languages. Follow it for every new page except the 404 page, which Astro needs as one file outside `[locale]/`, and update it when the procedure changes
 - `.github/workflows/ci.yml`: CI; on every PR and push to `main` it runs `npm ci`, `format:check`, `lint`, `build` and `test:e2e`, and uploads the Playwright report and traces only if a test fails. Pin every action to a full commit SHA, with the version in a comment
 - `.github/dependabot.yml`: weekly update PRs for npm packages and GitHub Actions
 - `.nvmrc`: the Node version, used by nvm and by CI
