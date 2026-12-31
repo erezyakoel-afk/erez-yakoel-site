@@ -128,12 +128,16 @@ for (const locale of locales) {
       ).toBeVisible();
     });
 
-    test("the header links to Home and About and marks the current page", async ({
+    test("the header links to every page and marks the current one", async ({
       page,
     }) => {
       const links = page.getByRole("navigation").getByRole("link");
       const current = page.getByRole("navigation").locator("[aria-current]");
-      await expect(links).toHaveText([nav.home, buttons.aboutErez]);
+      await expect(links).toHaveText([
+        nav.home,
+        buttons.aboutErez,
+        nav.mentoring,
+      ]);
       await expect(current).toHaveText([buttons.aboutErez]);
       await expect(current).toHaveAttribute("aria-current", "page");
 
@@ -141,8 +145,12 @@ for (const locale of locales) {
       await expect(page).toHaveURL(new RegExp(`/${locale}/?$`));
       await expect(current).toHaveText([nav.home]);
 
-      await links.last().click();
+      await links.nth(1).click();
       await expect(page).toHaveURL(new RegExp(`/${locale}/about/?$`));
+
+      await links.last().click();
+      await expect(page).toHaveURL(new RegExp(`/${locale}/mentoring/?$`));
+      await expect(current).toHaveText([nav.mentoring]);
     });
 
     test("the footer shows who the site belongs to", async ({ page }) => {

@@ -27,12 +27,19 @@ interface Study {
   years: string;
 }
 
+interface TrackDetails {
+  format: string;
+  length: string;
+  included: string[];
+}
+
 // Hebrew text. Its shape defines the Texts type that every language must match.
 // Lists have a fixed length, so an item missing in one language is a type error.
 export const he = {
   languageSwitch: "English",
   nav: {
     home: "בית",
+    mentoring: "מנטורינג",
   },
   buttons: {
     bookCall: "לקביעת שיחת היכרות",
@@ -215,6 +222,77 @@ export const he = {
           years: "2024",
         },
       ] satisfies [Study, Study, Study],
+    },
+  },
+  mentoring: {
+    opening: {
+      heading: "ארבע דרכים לעבוד יחד.",
+      intro:
+        "כל מסלול מתחיל בשיחת היכרות, שבה נבין יחד מה קורה אצלך ומה מתאים לך.",
+    },
+    labels: {
+      format: "מסגרת",
+      length: "משך",
+      included: "מה כלול",
+    },
+    // In the order of home.tracks.items, which holds each track's title, audience and body.
+    trackDetails: [
+      {
+        format: "פגישה כל שבוע עד שבועיים, בזום או פנים אל פנים באזור המרכז",
+        length: "2 עד 12 חודשים, בלי התחייבות",
+        included: [
+          "פגישה אישית של 60 דקות",
+          "תוכנית אישית עם יעדים מדידים",
+          "עבודה על מקרים אמיתיים מהשטח",
+        ],
+      },
+      {
+        format: "6 פגישות",
+        length: "3 חודשים",
+        included: [
+          "תוכנית 90 יום מסודרת",
+          "תרגול שיחות קשות",
+          "כלים לניהול ביצועים ומשוב",
+          "זמינות בוואטסאפ בין הפגישות",
+        ],
+      },
+      {
+        format: "פגישה חודשית, בזום או פנים אל פנים",
+        length: "לאורך זמן, כל עוד זה מועיל",
+        included: [
+          "מפגש של 90 דקות",
+          "עבודה על אתגרים אסטרטגיים בזמן אמת",
+          "מבט חיצוני על מבנה הארגון",
+          "חשיבה משותפת לפני החלטות גדולות",
+        ],
+      },
+      {
+        format: "פנים אל פנים, במשרד שלכם או מחוצה לו",
+        length: "שעתיים של הכנה, יום סדנה ופגישת מעקב אחרי 60 יום",
+        included: [
+          "אבחון מקדים עם המנהל",
+          "יום סדנה מלא, עד 12 משתתפים",
+          "סיכום החלטות ותוכנית עבודה",
+          "פגישת מעקב אחרי 60 יום",
+        ],
+      },
+    ] satisfies [TrackDetails, TrackDetails, TrackDetails, TrackDetails],
+    start: {
+      heading: "איך מתחילים",
+      steps: [
+        {
+          title: "שיחת היכרות",
+          body: "30 דקות, בלי התחייבות. נבין מה האתגר ומה המטרה.",
+        },
+        {
+          title: "עבודה משותפת",
+          body: "פגישות קבועות, עם משימות ברורות בין הפגישות.",
+        },
+        {
+          title: "בדיקה לאורך הדרך",
+          body: "בנקודות קבועות עוצרים ובודקים יחד מה עובד ומה לשפר.",
+        },
+      ] satisfies [Point, Point, Point],
     },
   },
 };

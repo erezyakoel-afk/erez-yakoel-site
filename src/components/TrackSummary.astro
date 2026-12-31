@@ -1,0 +1,45 @@
+---
+import { getTexts, type Locale } from "../i18n";
+import Icon from "./Icon.astro";
+
+// One mentoring track: its icon, title, audience and description.
+interface Props {
+  locale: Locale;
+  /** The track's place in home.tracks.items. */
+  index: number;
+  /** The heading level that fits the page. */
+  heading: "h2" | "h3";
+}
+
+const { locale, index, heading: Heading } = Astro.props;
+const track = getTexts(locale).home.tracks.items[index];
+
+// In the same order as the texts.
+const icons = [
+  "messages-square",
+  "signpost",
+  "lightbulb",
+  "users-round",
+] as const;
+---
+
+<Icon name={icons[index]} />
+<Heading class="title">{track.title}</Heading>
+<p class="audience">{track.audience}</p>
+<p>{track.body}</p>
+
+<style>
+  .title {
+    margin-block-start: 1.125rem;
+    font-size: var(--text-card-title);
+    line-height: 1.25;
+  }
+
+  .audience {
+    margin-block: 0.5rem 1rem;
+    color: var(--color-bronze);
+    font-size: var(--text-small);
+    font-weight: 600;
+    line-height: 1.5;
+  }
+</style>

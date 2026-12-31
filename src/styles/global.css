@@ -98,6 +98,11 @@ a {
   padding-block: var(--section-space);
 }
 
+/* A closer version, for the inner pages. */
+.space-tight {
+  padding-block: calc(var(--section-space) * 0.6);
+}
+
 /* Larger text that opens a section. */
 .lead {
   font-size: var(--text-lead);

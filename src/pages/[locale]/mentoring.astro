@@ -1,0 +1,160 @@
+---
+import CtaPanel from "../../components/CtaPanel.astro";
+import PointList from "../../components/PointList.astro";
+import TrackSummary from "../../components/TrackSummary.astro";
+import { getLocalePaths, getTexts } from "../../i18n";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export const getStaticPaths = getLocalePaths;
+
+const { locale } = Astro.params;
+const { mentoring, nav } = getTexts(locale);
+const { opening, labels, trackDetails, start } = mentoring;
+---
+
+<BaseLayout locale={locale} title={nav.mentoring}>
+  <div class="wrap opening">
+    <h1>{opening.heading}</h1>
+    <p class="lead">{opening.intro}</p>
+  </div>
+
+  <div class="tint">
+    <ul class="wrap space-tight tracks">
+      {trackDetails.map(({ format, length, included }, index) => (
+        <li class="track">
+          <div>
+            <TrackSummary locale={locale} index={index} heading="h2" />
+          </div>
+          <dl>
+            <div>
+              <dt>{labels.format}</dt>
+              <dd>{format}</dd>
+            </div>
+            <div>
+              <dt>{labels.length}</dt>
+              <dd>{length}</dd>
+            </div>
+            <div>
+              <dt>{labels.included}</dt>
+              <dd>
+                <ul class="included">
+                  {included.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          </dl>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <section class="wrap space-tight">
+    <h2>{start.heading}</h2>
+    <PointList points={start.steps} />
+  </section>
+
+  <CtaPanel locale={locale} />
+</BaseLayout>
+
+<style>
+  .opening {
+    display: grid;
+    gap: clamp(0.75rem, 0.65rem + 0.43vw, 1rem);
+    padding-block: 1rem calc(var(--section-space) * 0.6);
+  }
+
+  .opening p {
+    max-inline-size: 47.5rem;
+  }
+
+  .tint {
+    background: var(--color-tint);
+  }
+
+  .tracks {
+    display: grid;
+    gap: clamp(1rem, 0.8rem + 0.87vw, 1.5rem);
+    margin-block: 0;
+    list-style: none;
+  }
+
+  .track {
+    display: grid;
+    gap: 1.5rem clamp(2rem, -0.25rem + 4.7vw, 4.5rem);
+    padding: clamp(1.5rem, 1.1rem + 1.74vw, 2.5rem);
+    border-radius: var(--radius-card);
+    background: var(--color-background);
+  }
+
+  /* A container, so the rows below react to the width of the details and not of the screen. */
+  dl {
+    container-type: inline-size;
+    margin: 0;
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  dl > div {
+    display: grid;
+    gap: 0.25rem 1rem;
+    padding-block: 0.875rem;
+    line-height: 1.5;
+  }
+
+  dl > div + div {
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  dl > div:last-child {
+    padding-block-end: 0;
+  }
+
+  dt {
+    color: var(--color-ink);
+    font-weight: 700;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .included {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding-inline-start: 1.25rem;
+    list-style: disc;
+  }
+
+  .included li::marker {
+    color: var(--color-gold-line);
+  }
+
+  /* Label and value side by side, once there is room for both. */
+  @container (width >= 22rem) {
+    dl > div {
+      grid-template-columns: 7.5rem minmax(0, 1fr);
+    }
+  }
+
+  @media (width >= 48rem) {
+    .opening {
+      padding-block-start: 2.5rem;
+    }
+
+    .track {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    }
+
+    /* Skips the height of the icon, so the first label is level with the track's title. */
+    dl {
+      padding-block-start: calc(2.1rem + var(--text-card-title));
+      border-block-start: none;
+    }
+
+    dl > div:first-child {
+      padding-block-start: 0;
+    }
+  }
+</style>
