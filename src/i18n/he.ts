@@ -40,11 +40,15 @@ export const he = {
   nav: {
     home: "בית",
     mentoring: "מנטורינג",
+    testimonials: "המלצות",
   },
   buttons: {
     bookCall: "לקביעת שיחת היכרות",
     exploreMentoring: "לשירותי המנטורינג",
     aboutErez: "על ארז",
+    allTestimonials: "לכל ההמלצות",
+    showMore: "הצגת עוד",
+    showLess: "הצגת פחות",
   },
   home: {
     title: "ארז יקואל",
@@ -117,7 +121,6 @@ export const he = {
     },
     testimonials: {
       heading: "מה אומרים מי שליוויתי",
-      placeholder: "כאן יופיעו המלצות",
     },
     blog: {
       heading: "מחשבות על הובלה",
@@ -293,6 +296,13 @@ export const he = {
           body: "בנקודות קבועות עוצרים ובודקים יחד מה עובד ומה לשפר.",
         },
       ] satisfies [Point, Point, Point],
+    },
+  },
+  // The testimonials themselves are in testimonials.ts.
+  testimonials: {
+    opening: {
+      heading: "במילים שלהם.",
+      intro: "מאנשים שליוויתי, מראשי צוותים ועד סמנכ״לים.",
     },
   },
 };

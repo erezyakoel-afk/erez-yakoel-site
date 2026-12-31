@@ -22,10 +22,10 @@ Bilingual personal mentoring website for Erez Yakoel.
 This is what exists now; it will grow.
 
 - `src/pages/`: pages, where each file becomes a route. `index.astro` only redirects `/` to the saved language, or to Hebrew
-- `src/pages/[locale]/`: the real pages; each file builds both `/he/...` and `/en/...`. `index.astro` is Home, `about.astro` is About, `mentoring.astro` is Mentoring
-- `src/i18n/`: all visible text (`he.ts`, `en.ts`) and language helpers. `he.ts` defines the type that `en.ts` must match
+- `src/pages/[locale]/`: the real pages; each file builds both `/he/...` and `/en/...`. `index.astro` is Home, `about.astro` is About, `mentoring.astro` is Mentoring, `testimonials.astro` is Testimonials
+- `src/i18n/`: all visible text (`he.ts`, `en.ts`) and language helpers. `he.ts` defines the type that `en.ts` must match. `testimonials.ts` holds the testimonials, each with its role (always in English) and its quote in both languages
 - `src/layouts/`: page layouts; `BaseLayout.astro` sets `lang`, `dir`, the title and the font, and includes the header (navigation and language switch) and the footer. When a page is added, add it to `links` there
-- `src/components/`: reusable components. `Placeholder.astro` marks content a later phase will add; `ButtonLink.astro` is disabled until it gets a `page`, so add `page` when the target page is built; `Icon.astro` draws a decorative icon. `Portrait.astro`, `PointList.astro` (with icons, or numbered steps), `TrackSummary.astro` and `CtaPanel.astro` are shared between pages
+- `src/components/`: reusable components. `Placeholder.astro` marks content a later phase will add; `ButtonLink.astro` is disabled until it gets a `page`, so add `page` when the target page is built; `Icon.astro` draws a decorative icon. `Portrait.astro`, `PointList.astro` (with icons, or numbered steps), `TrackSummary.astro`, `TestimonialCard.astro` and `CtaPanel.astro` are shared between pages
 - `src/styles/global.css`: the design settings (colors, sizes, spacing) as CSS variables, and the base styles. Change the look here, and use the variables in components
 - `src/icons/`: the Lucide icons as inline SVG shapes, with their license. Add icons here, not as a dependency
 - `src/assets/`: images that Astro optimizes, and the self-hosted Assistant font with its license (set up in `astro.config.mjs`). Strip all metadata from a photo before adding it
@@ -59,7 +59,7 @@ This is what exists now; it will grow.
 ## Code conventions
 
 - TypeScript in strict mode; no `any` without a reason.
-- Never hard-code visible text in components. All text lives in `src/i18n/he.ts` and `src/i18n/en.ts`.
+- Never hard-code visible text in components. All text lives in `src/i18n/he.ts` and `src/i18n/en.ts`, except the testimonials, which are in `src/i18n/testimonials.ts`.
 - Use CSS logical properties (`margin-inline-start`, not `margin-left`) so RTL and LTR both work.
 - Ask before adding any dependency.
 

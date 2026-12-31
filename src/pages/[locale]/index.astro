@@ -4,8 +4,10 @@ import CtaPanel from "../../components/CtaPanel.astro";
 import Placeholder from "../../components/Placeholder.astro";
 import PointList from "../../components/PointList.astro";
 import Portrait from "../../components/Portrait.astro";
+import TestimonialCard from "../../components/TestimonialCard.astro";
 import TrackSummary from "../../components/TrackSummary.astro";
 import { getLocalePaths, getTexts } from "../../i18n";
+import { testimonials as allTestimonials } from "../../i18n/testimonials";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
 export const getStaticPaths = getLocalePaths;
@@ -91,9 +93,21 @@ const pointIcons = ["network", "chart-line", "target"] as const;
     </div>
   </section>
 
-  <section class="wrap later">
+  <section class="wrap later testimonials">
     <h2>{testimonials.heading}</h2>
-    <Placeholder label={testimonials.placeholder} icon="quote" />
+    <ul class="quotes">
+      {allTestimonials.slice(0, 3).map((testimonial) => (
+        <li>
+          <TestimonialCard locale={locale} testimonial={testimonial} />
+        </li>
+      ))}
+    </ul>
+    <ButtonLink
+      locale={locale}
+      label={buttons.allTestimonials}
+      page="testimonials"
+      variant="second"
+    />
   </section>
 
   <section class="wrap later">
@@ -204,6 +218,15 @@ const pointIcons = ["network", "chart-line", "target"] as const;
     line-height: 1.45;
   }
 
+  .testimonials {
+    justify-items: start;
+  }
+
+  .quotes {
+    display: grid;
+    gap: clamp(1rem, 0.8rem + 0.87vw, 1.5rem);
+  }
+
   .later {
     display: grid;
     gap: clamp(1.5rem, 1.3rem + 0.87vw, 2rem);
@@ -241,6 +264,13 @@ const pointIcons = ["network", "chart-line", "target"] as const;
 
     .about {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    }
+  }
+
+  /* Three quotes side by side need more room than the other cards. */
+  @media (width >= 64rem) {
+    .quotes {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 </style>

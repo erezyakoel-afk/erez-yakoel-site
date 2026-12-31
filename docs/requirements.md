@@ -38,7 +38,7 @@ The first release has six page types, each in Hebrew and English. The services w
 | Home         | First impression and one clear next step | Promise line, short intro with photo, approach (3 points), the four tracks, short About, the best three or four testimonials, latest posts, intro-call button                                                        |
 | About        | Personal trust                           | Path from developer to VP R&D, companies, MBA, mentoring experience, why mentoring, photo                                                                                                                            |
 | Mentoring    | What is offered                          | Four tracks, each with who it is for and what the work looks like: personal mentoring, the move into management (first 90 days), thinking partner for VPs, workshops for management teams. No prices in this version |
-| Testimonials | Social proof                             | All testimonials, each with quote, initials and role                                                                                                                                                                 |
+| Testimonials | Social proof                             | All testimonials, each with quote and role                                                                                                                                                                           |
 | Blog         | Expertise in Erez's LinkedIn voice       | Post list and single post page with image                                                                                                                                                                            |
 | Contact      | Capture the lead                         | Contact form, WhatsApp link, email and LinkedIn links                                                                                                                                                                |
 
@@ -70,7 +70,7 @@ Chosen in the design step (#37): "Plum and gold", with plum tones taken from the
 
 - **FR-5** All visible text, including buttons, menus and form labels, lives in content files separate from layout code, with one source of truth for each text.
 - **FR-6** Erez changes text or design by editing a file, by hand or by asking Claude Code. Each change is checked for errors and can be previewed privately, in both languages and on mobile, before it goes live. Publishing needs no manual deploy steps.
-- **FR-7** A testimonial is one entry with the quote, initials and role, in both languages. No company names are shown, and any edit to the wording is light and keeps the original meaning.
+- **FR-7** A testimonial is one entry with the quote in both languages and the role, which stays in English. No names, initials or company names are shown, and any edit to the wording is light and keeps the original meaning.
 
 **Blog and LinkedIn**
 
