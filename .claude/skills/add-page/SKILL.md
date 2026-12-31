@@ -17,7 +17,8 @@ Before writing anything, read the newest similar page and its test, and follow t
 1. Read the issue, the page's row and FRs in `docs/requirements.md`, and the approved texts file.
 2. Texts come only from the owner. If the file, a language or a single text (including labels and alt text) is missing, ask. Never write or translate a text yourself. If something in the file looks wrong, ask; don't correct it.
 3. Show a short plan and wait for the owner's OK. Include:
-   - the page's path and its header label in both languages
+   - the page's path and its header label in both languages, or that it stays out of the header
+   - how the header will look on a phone: at 360 px, three links fit on one row, but a fourth drops to a second row in English
    - its sections, and which shared components each one uses
    - what gets a placeholder because it belongs to a later phase
    - every question about the texts
@@ -34,8 +35,9 @@ Before writing anything, read the newest similar page and its test, and follow t
 1. Create `src/pages/[locale]/<page>.astro` with `getStaticPaths = getLocalePaths` and `BaseLayout`.
 2. Use one `h1`, then `h2` and `h3` without skipping a level.
 3. Build from what exists: the components in `src/components/`, and `.wrap`, `.space`, `.space-tight` and `.lead` from `src/styles/global.css`. Inner pages use the closer `.space-tight`. End with `CtaPanel`, unless the plan says otherwise.
-4. When a second page needs part of an existing page, move that part to a shared component. Don't copy it.
-5. In styles, use the variables from `global.css` and logical properties only (`margin-inline-start`, not `margin-left`).
+4. The space between the opening's heading and its intro is set in each page's own styles (`.opening` in `mentoring.astro`), so without it they touch.
+5. When a second page needs part of an existing page, move that part to a shared component. Don't copy it.
+6. In styles, use the variables from `global.css` and logical properties only (`margin-inline-start`, not `margin-left`).
 
 ## 4. Links
 
@@ -49,7 +51,9 @@ Before writing anything, read the newest similar page and its test, and follow t
    - lists in the right order
    - the language switch staying on this page
    - no sideways scrolling at 360 px
-2. Update the tests that a new page changes: the header links in `about.spec.ts`, the lists of disabled buttons in every spec, and a Home test for a button that now works.
+2. Update the tests that the new page changes:
+   - a new header link: in `about.spec.ts`, the list of links and the clicks that follow it; in `mentoring.spec.ts`, the test that the links fit on one row. If they no longer do, change that test only after the owner approved the new header
+   - a button that now works: the lists of disabled buttons in every spec, and a new Home test that the button opens the page
 
 ## 6. Check
 
@@ -67,5 +71,5 @@ Commit, push and open the PR with "Closes #N", as `CLAUDE.md` describes. In the 
 
 - **Mixed Hebrew and English in the wrong order.** Wrap years and company names in `<bdi>`, so they don't swap places. Don't wrap a text that mixes both languages: `<bdi>` takes its direction from the first letter, so "BSc בהנדסת מחשבים" comes out reversed.
 - **A word split at its hyphen.** "AI-SDLC" broke across two lines and read wrong in Hebrew. `about.astro` keeps such words together with `splitHyphenated`.
-- **The header on phones.** Every new link takes room. Check at 360 px that the links fit in both languages, also with the text at 200%. If they no longer fit on one row, show the owner; don't shrink the text.
+- **The header on phones.** Every new link takes room. Check at 360 px in both languages that no link is off the screen, also with the text at 200%. If the links need a second row, show the owner; don't shrink the text.
 - **Labels beside values.** Their room depends on the card, not the screen. `mentoring.astro` uses a container query for this.
