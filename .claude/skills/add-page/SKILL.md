@@ -63,9 +63,9 @@ Before writing anything, read the newest similar page and its test, and follow t
 3. Compare the existing pages with their "before" screenshots. Only the planned changes, such as the new header link, may differ.
 4. Ask the owner to look at the page in the browser and send design comments. Fix them before the PR.
 5. When the owner is unsure about a layout, show 2 to 3 options as screenshots and let them pick.
-5. Update `CLAUDE.md`: the page, and any new shared component.
-6. Run `format:check`, `lint`, `build` and `test:e2e`, then commit on the branch. Commit before the review, because it can miss new files that Git doesn't track yet.
-7. Run `/code-review`. Fix real problems, run the checks again and commit.
+6. Update `CLAUDE.md`: the page, and any new shared component.
+7. Run `format:check`, `lint`, `build` and `test:e2e`, then commit on the branch. Commit before the review, because it can miss new files that Git doesn't track yet.
+8. Run `/code-review`. Fix real problems, run the checks again and commit.
 
 ## 7. Finish
 
