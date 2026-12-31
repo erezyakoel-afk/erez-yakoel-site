@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { getTexts, locales } from "../../src/i18n";
+import { testimonials } from "../../src/i18n/testimonials";
 
 for (const locale of locales) {
   const { about, buttons, home, mentoring } = getTexts(locale);
@@ -68,6 +69,30 @@ for (const locale of locales) {
           .evaluate((item) => item.scrollWidth - item.clientWidth);
         expect(overflow).toBeLessThanOrEqual(0);
       }
+    });
+
+    test("shows the first three testimonials and links to the rest", async ({
+      page,
+    }) => {
+      const section = page.locator("section").filter({
+        has: page.getByRole("heading", {
+          level: 2,
+          name: home.testimonials.heading,
+          exact: true,
+        }),
+      });
+      const firstThree = testimonials.slice(0, 3);
+      await expect(section.getByRole("blockquote")).toHaveText(
+        firstThree.map(({ quote }) => quote[locale]),
+      );
+      await expect(section.locator("figcaption")).toHaveText(
+        firstThree.map(({ role }) => role),
+      );
+
+      await section
+        .getByRole("link", { name: buttons.allTestimonials, exact: true })
+        .click();
+      await expect(page).toHaveURL(new RegExp(`/${locale}/testimonials/?$`));
     });
 
     test("shows the portrait", async ({ page }) => {

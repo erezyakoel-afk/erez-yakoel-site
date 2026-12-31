@@ -94,7 +94,7 @@ for (const locale of locales) {
       ]);
     });
 
-    test("fits a 360 px wide screen, with the header links on one row", async ({
+    test("fits a 360 px wide screen, with the header links on two rows at most", async ({
       page,
     }) => {
       await page.setViewportSize({ width: 360, height: 740 });
@@ -107,7 +107,7 @@ for (const locale of locales) {
       const tops = await links.evaluateAll((items) =>
         items.map((item) => item.getBoundingClientRect().top),
       );
-      expect(new Set(tops).size).toBe(1);
+      expect(new Set(tops).size).toBeLessThanOrEqual(2);
     });
 
     test("the header links stay on a 360 px wide screen with the text at 200%", async ({

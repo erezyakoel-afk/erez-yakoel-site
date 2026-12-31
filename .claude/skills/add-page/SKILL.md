@@ -18,7 +18,7 @@ Before writing anything, read the newest similar page and its test, and follow t
 2. Texts come only from the owner. If the file, a language or a single text (including labels and alt text) is missing, ask. Never write or translate a text yourself. If something in the file looks wrong, ask; don't correct it.
 3. Show a short plan and wait for the owner's OK. Include:
    - the page's path and its header label in both languages. If it stays out of the header, where visitors reach it from, e.g. a footer link
-   - how the header will look on a phone: at 360 px, three links fit on one row, but a fourth drops to a second row in English
+   - how the header will look on a phone: at 360 px, the links may take two rows, which the owner approved. A third row needs a new OK
    - its sections, and which shared components each one uses
    - what gets a placeholder because it belongs to a later phase
    - every question about the texts
@@ -53,7 +53,7 @@ Before writing anything, read the newest similar page and its test, and follow t
    - the link that leads to this page, if it isn't in the header
    - no sideways scrolling at 360 px
 2. Update the tests that the new page changes:
-   - a new header link: in `about.spec.ts`, the list of links and the clicks that follow it; in `mentoring.spec.ts`, the test that the links fit on one row. If they no longer do, change that test only after the owner approved the new header
+   - a new header link: in `about.spec.ts`, the list of links and the clicks that follow it; in `mentoring.spec.ts`, the test that the links fit on two rows. If they no longer do, change that test only after the owner approved the new header
    - a button that now works: the lists of disabled buttons in every spec, and a new Home test that the button opens the page
 
 ## 6. Check

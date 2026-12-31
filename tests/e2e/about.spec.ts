@@ -137,6 +137,7 @@ for (const locale of locales) {
         nav.home,
         buttons.aboutErez,
         nav.mentoring,
+        nav.testimonials,
       ]);
       await expect(current).toHaveText([buttons.aboutErez]);
       await expect(current).toHaveAttribute("aria-current", "page");
@@ -148,9 +149,13 @@ for (const locale of locales) {
       await links.nth(1).click();
       await expect(page).toHaveURL(new RegExp(`/${locale}/about/?$`));
 
-      await links.last().click();
+      await links.nth(2).click();
       await expect(page).toHaveURL(new RegExp(`/${locale}/mentoring/?$`));
       await expect(current).toHaveText([nav.mentoring]);
+
+      await links.last().click();
+      await expect(page).toHaveURL(new RegExp(`/${locale}/testimonials/?$`));
+      await expect(current).toHaveText([nav.testimonials]);
     });
 
     test("the footer shows who the site belongs to", async ({ page }) => {

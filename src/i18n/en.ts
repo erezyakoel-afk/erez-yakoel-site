@@ -6,11 +6,15 @@ export const en: Texts = {
   nav: {
     home: "Home",
     mentoring: "Mentoring",
+    testimonials: "Testimonials",
   },
   buttons: {
     bookCall: "Book an intro call",
     exploreMentoring: "Explore mentoring",
     aboutErez: "About Erez",
+    allTestimonials: "All testimonials",
+    showMore: "Show more",
+    showLess: "Show less",
   },
   home: {
     title: "Erez Yakoel",
@@ -84,7 +88,6 @@ export const en: Texts = {
     },
     testimonials: {
       heading: "What the people I mentored say",
-      placeholder: "Testimonials will appear here",
     },
     blog: {
       heading: "Thoughts on leadership",
@@ -262,6 +265,13 @@ export const en: Texts = {
           body: "At set points we stop and look together at what works and what to improve.",
         },
       ],
+    },
+  },
+  // The testimonials themselves are in testimonials.ts.
+  testimonials: {
+    opening: {
+      heading: "In their own words.",
+      intro: "From people I've mentored, from team leads to VPs.",
     },
   },
 };
