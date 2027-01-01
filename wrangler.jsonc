@@ -5,4 +5,7 @@
   "compatibility_date": "2026-12-31",
   // Static files only: no "main", so there is no Worker code.
   "assets": { "directory": "./dist" },
+  // Explicit, so a deploy never switches off the test address or the preview addresses.
+  "workers_dev": true,
+  "preview_urls": true,
 }

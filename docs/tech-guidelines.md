@@ -116,7 +116,7 @@ The site is hosted on **Cloudflare Workers** with static assets, on the free pla
 - **Config:** `wrangler.jsonc` has the Worker's name and the folder to serve. **Wrangler** is Cloudflare's command-line tool. It is pinned to an exact version, and Cloudflare's build uses that version.
 - **Deploys:** once the repo is connected, every merge to `main` is built and deployed by Cloudflare. No manual steps.
 - **Previews:** if preview builds are on, every other branch gets its own address. These addresses are public: anyone with the link can open them.
-- **Test address:** until launch the site is at `erez-yakoel-site.<account subdomain>.workers.dev`. It is public too, but `public/_headers` sends `X-Robots-Tag: noindex` there, so search engines don't list it. The rule matches only `workers.dev` addresses, so erezyakoel.com is not affected.
+- **Test address:** until launch the site is at <https://erez-yakoel-site.erez-yakoel.workers.dev>. It is public too, but `public/_headers` sends `X-Robots-Tag: noindex` there, so search engines don't list it. The rule matches only `workers.dev` addresses, so erezyakoel.com is not affected.
 - **Node version:** Cloudflare reads it from `.nvmrc`, like CI.
 - **Check without deploying:** `npm run build`, then `npx wrangler deploy --dry-run`. It needs no login and uploads nothing.
 
