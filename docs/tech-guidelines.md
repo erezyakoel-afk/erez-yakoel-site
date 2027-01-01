@@ -69,6 +69,7 @@ Only `git push` sends to GitHub; `git pull` and `git fetch` bring from it. Every
 | `npm run format:check` | Reports files that are not formatted, without changing them                             |
 | `npm run lint`         | Finds likely mistakes in the code with ESLint                                           |
 | `npm run test:e2e`     | Builds the site and runs the end-to-end tests against it                                |
+| `npm run test:live`    | Quick checks of the live site; needs `LIVE_URL`                                         |
 
 Don't run `npm audit fix --force`: it can downgrade Astro. Updates come as Dependabot PRs.
 
@@ -130,6 +131,17 @@ Erez connects the repo once, in the Cloudflare dashboard, with these settings:
 | Deploy command    | `npx wrangler deploy` (the default)               |
 
 Tokens and account IDs stay in Cloudflare, never in the repo.
+
+## Live site check
+
+The **Live site check** workflow (`.github/workflows/live-check.yml`) opens the live site in a browser: the main pages in both languages, one blog post, and the `/` redirect. The expected headings come from the site's own text files.
+
+- **When:** after every merge to `main`, once a day, and by hand.
+- **After a merge:** it first waits for Cloudflare's check on that commit, "Workers Builds: erez-yakoel-site", so it doesn't check the old version. If Cloudflare's build fails, this workflow fails too. If a newer commit is already on `main`, it stops, and the newer run does the check.
+- **Alert:** GitHub's failure email. A failed check is tried again after a minute, and only a second failure sends an email. Keep email on for Actions in GitHub Settings, Notifications.
+- **Address:** the `LIVE_URL` variable in the repo's Settings, Secrets and variables, Actions, Variables. At launch, change it to `https://erezyakoel.com`.
+- **Test the alert:** Actions, Live site check, Run workflow, and enter `https://example.com` as the address. The checks fail there, and the email should arrive. The real site and the saved address don't change.
+- **If GitHub pauses it:** in a public repo, scheduled workflows are turned off after 60 days without activity. Don't count on a warning: no email looks the same as a working site. After a merge, the commit on `main` should show "Live site check"; if it doesn't, open the workflow in the Actions tab and enable it.
 
 ## Working with Claude Code
 

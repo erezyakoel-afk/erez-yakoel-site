@@ -1,0 +1,56 @@
+name: Live site check
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Once a day, early morning in Israel. Not on the hour, when GitHub is busiest.
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Another address to check, only for this run. Use https://example.com to test the failure email
+        required: false
+
+permissions:
+  contents: read
+  # To read Cloudflare's result for the commit.
+  checks: read
+
+jobs:
+  deployed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs:
+      ready: ${{ steps.wait.outputs.ready }}
+    steps:
+      # Actions are pinned to a full commit SHA, because a tag can be moved to other code.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: .github/scripts/wait-for-deploy.sh
+        id: wait
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+
+  live:
+    needs: deployed
+    if: needs.deployed.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      - run: npx playwright install --with-deps --only-shell chromium
+      # One retry after a minute, so a short network problem doesn't send an email.
+      - run: npm run test:live || { echo "Failed; trying once more in a minute."; sleep 60; npm run test:live; }
+        env:
+          # The typed address reaches the tests only as an environment variable, never as part of a command.
+          LIVE_URL: ${{ inputs.url || vars.LIVE_URL }}
