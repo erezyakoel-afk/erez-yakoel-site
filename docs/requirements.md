@@ -144,7 +144,7 @@ Lectures, workshops, courses, more reviews and hundreds of posts, toward the con
 
 No open questions remain. Tech decisions to make next, one at a time, each with alternatives first:
 
-- [ ] Choose how LinkedIn posts are imported (FR-9 to FR-11)
+- [x] Choose how LinkedIn posts are imported (FR-9 to FR-11): Erez adds new posts to his Google Sheet; Claude drafts the title, summary, category and translation, and fetches the image (#11, #52)
 - [ ] Choose where leads are stored and how they are backed up (FR-18, NFR-8)
 - [ ] Choose the design tool: Claude Design is Erez's first thought, other options are open (FR-6, FR-13, FR-14)
 - [ ] Choose hosting and the domain (NFR-1 to NFR-3, NFR-14)

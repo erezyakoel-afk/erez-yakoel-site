@@ -51,10 +51,6 @@ translated: false
 
 אני ממליץ מאוד להכיר את הרעיון של First Team של Patrick Lencioni. זה אחד הרעיונות ששינו אצלי את האופן שבו אני מסתכל על הנהלות, ולא רק על הנהלות בכירות.
 
-הסבר מצוין של הרעיון:
+[הסבר מצוין של הרעיון](https://www.michaelvizdos.com/resources/first-team)
 
-https://lnkd.in/dfsuDvD8
-
-ואם בא לכם לקפוץ ישר לוידאו (2:43 דקות):
-
-https://lnkd.in/dhW_XzTv
+[או ישר לווידאו (2:43 דקות)](https://www.youtube.com/watch?v=BjE_mPoZPSg&t=88s)

@@ -41,8 +41,8 @@ translated: true
 
 מאוד אהבתי את המאמר שבקישור, ובמיוחד משפט אחד ממנו:
 
-"Use metrics to inform and promote improvements over time."
+<span dir="ltr">"Use metrics to inform and promote improvements over time."</span>
 
 בעיניי, זה בדיוק מה שמדדים צריכים להיות.
 
-https://lnkd.in/dX8xfzVT
+[לקריאת המאמר](https://blog.jgefroh.com/p/engineering-metrics-for-beginners)

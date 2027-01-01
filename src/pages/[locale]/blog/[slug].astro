@@ -1,8 +1,7 @@
 ---
-import { getRelativeLocaleUrl } from "astro:i18n";
 import { render } from "astro:content";
+import AllPostsLink from "../../../components/AllPostsLink.astro";
 import CtaPanel from "../../../components/CtaPanel.astro";
-import Icon from "../../../components/Icon.astro";
 import PostImage from "../../../components/PostImage.astro";
 import { getTexts, locales } from "../../../i18n";
 import {
@@ -32,13 +31,7 @@ const { Content } = await render(post);
 
 <BaseLayout locale={locale} title={title}>
   <article class="wrap">
-    <a class="back" href={getRelativeLocaleUrl(locale, "blog")}>
-      <Icon
-        name={locale === "he" ? "arrow-right" : "arrow-left"}
-        size="small"
-      />
-      {blog.back}
-    </a>
+    <AllPostsLink locale={locale} />
     <header>
       <p class="category">{blog.categories[category]}</p>
       <h1>{title}</h1>
@@ -65,19 +58,20 @@ const { Content } = await render(post);
       <PostImage
         locale={locale}
         post={post}
-        widths={[600, 1200]}
-        sizes="(width >= 48rem) 45rem, 100vw"
-        shape="full"
+        widths={[480, 960]}
+        sizes="(width >= 32.5rem) 30rem, calc(100vw - 2.5rem)"
+        main
       />
     </div>
     <div class="body">
       <Content />
     </div>
-    <p class="original">
-      <a href={linkedinUrl} rel="noopener">
+    <div class="end">
+      <a href={linkedinUrl} target="_blank" rel="noopener noreferrer">
         {blog.original}
       </a>
-    </p>
+      <AllPostsLink locale={locale} />
+    </div>
   </article>
 
   <CtaPanel locale={locale} />
@@ -89,16 +83,6 @@ const { Content } = await render(post);
     gap: clamp(1.25rem, 1.1rem + 0.65vw, 1.75rem);
     max-inline-size: 45rem;
     padding-block: 1rem var(--section-space);
-  }
-
-  .back {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    inline-size: fit-content;
-    min-block-size: 2.75rem;
-    font-size: var(--text-small);
-    font-weight: 600;
   }
 
   header {
@@ -123,6 +107,9 @@ const { Content } = await render(post);
   }
 
   .image {
+    justify-self: center;
+    inline-size: 100%;
+    max-inline-size: 30rem;
     overflow: hidden;
     border-radius: var(--radius-card);
   }
@@ -136,8 +123,12 @@ const { Content } = await render(post);
     overflow-wrap: anywhere;
   }
 
-  .original {
-    margin: 0;
+  .end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
     padding-block-start: 1.25rem;
     border-block-start: 1px solid var(--color-disabled);
     font-weight: 600;

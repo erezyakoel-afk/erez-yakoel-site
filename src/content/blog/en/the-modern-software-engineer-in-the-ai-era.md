@@ -33,4 +33,4 @@ We agreed on quite a few things and, perhaps more interestingly, disagreed on ot
 
 Our discussion, five key insights, practical recommendations and open questions are captured in a short, 9-page report: The Modern Software Engineer.
 
-Download the free report here: https://lnkd.in/dyRzPNiZ
+[Download the free report](https://yozmatech.com/resources/reports/modern-software-engineer-2026/)

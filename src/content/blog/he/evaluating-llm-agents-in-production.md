@@ -19,4 +19,4 @@ translated: true
 
 15 נקודות, שווה מאוד לקרוא אם אתם בונים אפליקציות או סוכנים מבוססי LLM לפרודקשן.
 
-https://lnkd.in/dqxAZwMH
+[לצ'קליסט המלא](https://x.com/divaagurlxw/status/2115418017891020888)

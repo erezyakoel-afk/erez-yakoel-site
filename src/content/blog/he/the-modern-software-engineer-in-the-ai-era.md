@@ -33,6 +33,4 @@ translated: true
 
 הדיון, חמש תובנות מרכזיות, המלצות מעשיות ושאלות פתוחות מסוכמים בדוח קצר של 9 עמודים: The Modern Software Engineer.
 
-להורדת הדוח בחינם:
-
-https://lnkd.in/dyRzPNiZ
+[להורדת הדוח בחינם](https://yozmatech.com/resources/reports/modern-software-engineer-2026/)

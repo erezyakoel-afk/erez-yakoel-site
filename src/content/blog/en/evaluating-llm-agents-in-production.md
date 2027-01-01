@@ -19,4 +19,4 @@ This is one of the more useful practical checklists I've come across on LLM and 
 
 15 points, well worth reading if you're building LLM-based applications or agents for production.
 
-https://lnkd.in/dqxAZwMH
+[Read the 15-point checklist](https://x.com/divaagurlxw/status/2115418017891020888)

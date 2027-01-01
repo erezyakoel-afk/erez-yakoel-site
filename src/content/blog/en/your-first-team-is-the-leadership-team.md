@@ -51,10 +51,6 @@ And in the long run, your team will benefit from it too.
 
 I highly recommend getting to know Patrick Lencioni's idea of the First Team. It's one of the ideas that changed the way I look at management teams, and not only senior ones.
 
-An excellent explanation of the idea:
+[An excellent explanation of the idea](https://www.michaelvizdos.com/resources/first-team)
 
-https://lnkd.in/dfsuDvD8
-
-And if you'd like to jump straight to the video (2:43 minutes):
-
-https://lnkd.in/dhW_XzTv
+[Or jump straight to the video (2:43 minutes)](https://www.youtube.com/watch?v=BjE_mPoZPSg&t=88s)

@@ -46,7 +46,7 @@ for (const locale of locales) {
       const visible = page.locator("li[data-slug]:visible");
       await expect(visible).toHaveCount(4);
       await visible.first().getByRole("link").click();
-      await expect(page.locator(".original")).toBeVisible();
+      await expect(page.locator(".end")).toBeVisible();
       await page.goBack();
       await expect(visible).toHaveCount(4);
 
@@ -74,6 +74,116 @@ for (const locale of locales) {
       const image = page.locator(".image img");
       await expect(image).toBeVisible();
       await expect(image).toHaveAttribute("alt", /./);
+    });
+
+    test("links that leave the site open in a new tab", async ({ page }) => {
+      await page.goto(
+        `/${locale}/blog/your-first-team-is-the-leadership-team/`,
+      );
+      const bodyLinks = page.locator('.body a[href^="http"]');
+      await expect(bodyLinks).toHaveCount(2);
+      const original = page.getByRole("link", { name: blog.original });
+      for (const link of [...(await bodyLinks.all()), original]) {
+        await expect(link).toHaveAttribute("target", "_blank");
+        await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+      }
+    });
+
+    for (const [kind, slug] of [
+      ["wide image", "the-modern-software-engineer-in-the-ai-era"],
+      ["tall image", "choosing-the-challenging-path-over-the-easy-one"],
+      ["category card", withoutImage],
+    ]) {
+      test(`the post page shows a ${kind} in a square`, async ({ page }) => {
+        await page.goto(`/${locale}/blog/${slug}/`);
+        const picture = page.locator(".image > *");
+        const box = await picture.boundingBox();
+        expect(box?.width).toBe(480);
+        expect(box?.height).toBe(480);
+        if (slug !== withoutImage) {
+          await expect(picture).toHaveCSS("object-fit", "contain");
+        }
+      });
+    }
+
+    for (const position of ["first", "last"] as const) {
+      test(`the ${position} All posts link goes back to the same place in the list`, async ({
+        page,
+      }) => {
+        await page.goto(`/${locale}/blog/`);
+        await page
+          .getByRole("button", { name: blog.categories.leadership })
+          .click();
+        const visible = page.locator("li[data-slug]:visible");
+        const count = await visible.count();
+        const card = visible.nth(7);
+        await card.scrollIntoViewIfNeeded();
+        const scroll = await page.evaluate(() => window.scrollY);
+        expect(scroll).toBeGreaterThan(0);
+        await card.getByRole("link").click();
+
+        const links = page.getByRole("link", { name: blog.back });
+        await expect(links).toHaveCount(2);
+        await links[position]().click();
+        await expect(page).toHaveURL(/\/blog\/?\?category=leadership$/);
+        await expect(visible).toHaveCount(count);
+        await expect
+          .poll(async () =>
+            Math.abs((await page.evaluate(() => window.scrollY)) - scroll),
+          )
+          .toBeLessThan(5);
+        // Back in history, not a new visit: the post is still ahead.
+        await page.goForward();
+        await expect(page.locator(".end")).toBeVisible();
+      });
+    }
+
+    test("All posts is a normal link for a visitor from elsewhere", async ({
+      page,
+    }) => {
+      // From Home, and from the other language's post.
+      await page.goto(`/${locale}/`);
+      await page.locator("article h3 a").first().click();
+      await page.getByRole("link", { name: blog.back }).first().click();
+      await expect(page).toHaveURL(new RegExp(`/${locale}/blog/?$`));
+
+      const other = locale === "he" ? "en" : "he";
+      await page.goto(`/${other}/blog/`);
+      await page.locator(`li[data-slug="${newest}"] h3 a`).click();
+      await page.locator(`[data-language-switch="${locale}"]`).click();
+      await page.getByRole("link", { name: blog.back }).last().click();
+      await expect(page).toHaveURL(new RegExp(`/${locale}/blog/?$`));
+    });
+
+    test("All posts works in an older browser with nothing to go back to", async ({
+      context,
+      page,
+    }) => {
+      await context.addInitScript(() => {
+        Reflect.deleteProperty(window, "navigation");
+      });
+      await page.goto(`/${locale}/blog/`);
+      const opened = context.waitForEvent("page");
+      await page
+        .locator(`li[data-slug="${newest}"] h3 a`)
+        .click({ modifiers: ["ControlOrMeta"] });
+      const tab = await opened;
+      // Home and back: the post is the tab's first page, with one page ahead of it.
+      await tab.getByRole("link", { name: nav.home, exact: true }).click();
+      await expect(tab).toHaveURL(new RegExp(`/${locale}/?$`));
+      await tab.goBack();
+      expect(await tab.evaluate(() => "navigation" in window)).toBe(false);
+      await tab.getByRole("link", { name: blog.back }).first().click();
+      await expect(tab).toHaveURL(new RegExp(`/${locale}/blog/?$`));
+    });
+
+    test("All posts works without JavaScript", async ({ browser }) => {
+      const context = await browser.newContext({ javaScriptEnabled: false });
+      const page = await context.newPage();
+      await page.goto(`/${locale}/blog/${newest}/`);
+      await page.getByRole("link", { name: blog.back }).last().click();
+      await expect(page).toHaveURL(new RegExp(`/${locale}/blog/?$`));
+      await context.close();
     });
 
     test("a post without an image shows its category card", async ({

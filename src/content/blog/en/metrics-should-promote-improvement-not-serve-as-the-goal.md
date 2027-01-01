@@ -45,4 +45,4 @@ I really liked the article below and especially one sentence from it:
 
 To me, that's what KPIs should be about.
 
-https://lnkd.in/dX8xfzVT
+[Read the article](https://blog.jgefroh.com/p/engineering-metrics-for-beginners)

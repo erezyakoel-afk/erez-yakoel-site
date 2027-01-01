@@ -5,6 +5,7 @@ import { categoryIcons, type Post } from "../i18n/blog";
 import Icon from "./Icon.astro";
 
 // The post's image, or a plum card with its category when it has none.
+// Always a square with the whole image inside it, since many images have their title at the top.
 // In a card the image is decorative: the title and summary are right below it.
 interface Props {
   locale: Locale;
@@ -12,14 +13,11 @@ interface Props {
   /** Widths for the browser to pick from. */
   widths: number[];
   sizes: string;
-  /**
-   * "card": a square with the whole image inside it, since many images have their title at the top.
-   * "full": the image in its own shape, on the post page.
-   */
-  shape: "card" | "full";
+  /** The post page's main image: it loads at once and has its alt text. */
+  main?: boolean;
 }
 
-const { locale, post, widths, sizes, shape } = Astro.props;
+const { locale, post, widths, sizes, main = false } = Astro.props;
 const { category, image, imageAlt } = post.data;
 const categoryName = getTexts(locale).blog.categories[category];
 ---
@@ -27,14 +25,13 @@ const categoryName = getTexts(locale).blog.categories[category];
 {image ? (
   <Image
     src={image}
-    alt={shape === "full" ? (imageAlt ?? "") : ""}
+    alt={main ? (imageAlt ?? "") : ""}
     widths={widths}
     sizes={sizes}
-    loading={shape === "full" ? "eager" : "lazy"}
-    class={shape}
+    loading={main ? "eager" : "lazy"}
   />
 ) : (
-  <div class:list={["fallback", shape]}>
+  <div class="fallback">
     <Icon name={categoryIcons[category]} />
     <span>{categoryName}</span>
   </div>
@@ -46,16 +43,13 @@ const categoryName = getTexts(locale).blog.categories[category];
     display: block;
     inline-size: 100%;
     block-size: auto;
+    aspect-ratio: 1;
   }
 
   /* Squares, so cards in a row line up. A wide image gets bands of the card's color. */
-  .card {
-    aspect-ratio: 1;
+  img {
     object-fit: contain;
-  }
-
-  .fallback.full {
-    aspect-ratio: 16 / 9;
+    background: var(--color-tint);
   }
 
   /* No picture: the closing panel's colors, with the gold icon. */

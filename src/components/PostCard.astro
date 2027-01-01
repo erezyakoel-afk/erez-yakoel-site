@@ -24,13 +24,7 @@ const href = getRelativeLocaleUrl(locale, `blog/${getSlug(post)}`);
 ---
 
 <article data-category={category}>
-  <PostImage
-    locale={locale}
-    post={post}
-    widths={[400, 800]}
-    sizes={sizes}
-    shape="card"
-  />
+  <PostImage locale={locale} post={post} widths={[400, 800]} sizes={sizes} />
   <div class="text">
     <p class="category">{blog.categories[category]}</p>
     <h3>
