@@ -17,6 +17,7 @@ Bilingual personal mentoring website for Erez Yakoel.
 - `npm run lint`: check the code with ESLint (recommended rules only)
 - `npx wrangler deploy --dry-run`: check the Cloudflare config against the built site, without logging in or uploading. Run it after changing `wrangler.jsonc` or updating wrangler
 - `npm run test:e2e`: build the site, serve it on port 4322 and run the Playwright tests against it. Needs `npx playwright install --only-shell chromium` once, and again after a Playwright update
+- `LIVE_URL=https://... npm run test:live`: quick checks against the live site at that address; not part of the checks before a push
 
 ## Structure
 
@@ -31,6 +32,7 @@ This is what exists now; it will grow.
 - `src/icons/`: the Lucide icons as inline SVG shapes, with their license. Add icons here, not as a dependency
 - `src/assets/`: images that Astro optimizes, and the self-hosted Assistant font with its license (set up in `astro.config.mjs`). Strip all metadata from a photo before adding it
 - `tests/e2e/`: Playwright end-to-end tests; the settings are in `playwright.config.ts`
+- `tests/live/`: a few quick checks of the live site; the settings are in `playwright.live.config.ts`. CI on PRs doesn't run them
 - `src/content/blog/`: the blog posts, one Markdown file per post per language (`he/<slug>.md`, `en/<slug>.md`, same slug in both) and their images in `images/`. `src/content.config.ts` defines the front matter: title, summary, category, date, LinkedIn link, optional image with its `imageAlt`, `translated`, optional `hidden`. A post without an image shows a plum card with its category
 - `src/markdown/`: the Markdown setup used by `astro.config.mjs`. `external-links.ts` makes links in posts that leave the site open in a new tab
 - `public/`: static files served as they are (favicons), and `_headers`, which Cloudflare reads: it sends `X-Robots-Tag: noindex` only on `workers.dev` addresses
@@ -38,6 +40,7 @@ This is what exists now; it will grow.
 - `.claude/hooks/`: scripts that `.claude/settings.json` runs around every Claude edit: `block-env.js` blocks `.env` files (except `.env.example`), `format.js` runs the installed Prettier on the edited file
 - `.claude/skills/add-page/`: the procedure for adding a page in both languages. Follow it for every new page except the 404 page, which Astro needs as one file outside `[locale]/`, and update it when the procedure changes
 - `.github/workflows/ci.yml`: CI; on every PR and push to `main` it runs `npm ci`, `format:check`, `lint`, `build` and `test:e2e`, and uploads the Playwright report and traces only if a test fails. Pin every action to a full commit SHA, with the version in a comment
+- `.github/workflows/live-check.yml`: runs `test:live` after each deploy of `main`, once a day and by hand. `.github/scripts/wait-for-deploy.sh` first waits for Cloudflare's check on the commit. The address is the GitHub repository variable `LIVE_URL`
 - `.github/dependabot.yml`: weekly update PRs for npm packages and GitHub Actions
 - `.nvmrc`: the Node version, used by nvm, by CI and by Cloudflare's build
 
