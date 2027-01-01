@@ -104,7 +104,7 @@ Unit tests with Vitest come later, when the site has real logic to test.
 
 If a step fails, the PR shows a red `check`; open its details to see the error. If a test failed, the run's Summary page also has a `playwright-report` file with the report and traces, kept for 7 days. Unzip it and run `npx playwright show-report <unzipped folder>/playwright-report`.
 
-CI blocks a merge only once it is required. Erez does this once, after the CI PR is merged: repo Settings, Rules, `protect-main`, turn on "Require status checks to pass" and add `check`.
+A PR can't be merged until `check` passes. This is set in the repo's Settings, Rules, `protect-main`.
 
 For security, CI has read-only access and no secrets, and every action is pinned to a full commit SHA, because a tag can be moved to other code.
 
@@ -115,13 +115,13 @@ For security, CI has read-only access and no secrets, and every action is pinned
 The site is hosted on **Cloudflare Workers** with static assets, on the free plan: Cloudflare only serves the files in `dist/`, and no code of ours runs there. Workers was chosen over Cloudflare Pages because new development goes there, and it can also run the contact form code later.
 
 - **Config:** `wrangler.jsonc` has the Worker's name and the folder to serve. **Wrangler** is Cloudflare's command-line tool. It is pinned to an exact version, and Cloudflare's build uses that version.
-- **Deploys:** once the repo is connected, every merge to `main` is built and deployed by Cloudflare. No manual steps.
-- **Previews:** if preview builds are on, every other branch gets its own address. These addresses are public: anyone with the link can open them.
+- **Deploys:** every merge to `main` is built and deployed by Cloudflare. No manual steps.
+- **Previews:** preview builds are on, so every other branch gets its own address. These addresses are public: anyone with the link can open them.
 - **Test address:** until launch the site is at <https://erez-yakoel-site.erez-yakoel.workers.dev>. It is public too, but `public/_headers` sends `X-Robots-Tag: noindex` there, so search engines don't list it. The rule matches only `workers.dev` addresses, so erezyakoel.com is not affected.
 - **Node version:** Cloudflare reads it from `.nvmrc`, like CI.
 - **Check without deploying:** `npm run build`, then `npx wrangler deploy --dry-run`. It needs no login and uploads nothing.
 
-Erez connects the repo once, in the Cloudflare dashboard, with these settings:
+The repo is connected in the Cloudflare dashboard, with these settings:
 
 | Setting           | Value                                             |
 | ----------------- | ------------------------------------------------- |
@@ -145,7 +145,7 @@ The **Live site check** workflow (`.github/workflows/live-check.yml`) opens the 
 
 ## Working with Claude Code
 
-- Use **manual mode** by default (Shift+Tab to switch). Auto mode only for a plan you already approved.
+- Use **auto mode** for a plan you approved, and **manual mode** for secrets, hosting or DNS, accounts and deleting history. Shift+Tab switches between them.
 - One issue per session; `/clear` between issues.
 - To run a command yourself inside Claude Code, start it with `!` (e.g. `!git status`). Without `!`, Claude Code treats it as a request.
 - `gh` login lasts until about June 2027. If git or gh gives an authentication error, run `gh auth login`.
@@ -189,5 +189,5 @@ Connectors (Gmail, Drive and others) are disabled in this project. Enable one on
 - `main` is protected: changes only through a PR, all conversations resolved, no force-push.
 - Squash merge only: one commit per PR on main, easy to revert.
 - Claude Code never merges.
-- CI checks every PR; Erez makes it required in the ruleset after the CI PR is merged.
+- CI checks every PR, and a PR can't be merged until it passes.
 - End-to-end tests run in CI on every PR.

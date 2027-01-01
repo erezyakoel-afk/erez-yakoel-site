@@ -1,13 +1,17 @@
 import { expect, test } from "@playwright/test";
 import { getTexts, locales } from "../../src/i18n";
+import { readPosts } from "./posts";
 
-// Written out here, so a change in the content is caught.
-const postCount = 38;
-const newest = "parting-ways-with-a-long-time-employee";
+// Chosen by name for what they show; adding posts doesn't affect them.
 const withoutImage = "the-real-value-of-a-mentoring-session";
 
 for (const locale of locales) {
   const { blog, buttons, home, nav } = getTexts(locale);
+  const posts = readPosts(locale);
+  const aiPosts = posts.filter((post) => post.category === "ai-engineering");
+  // With an image, because one test checks it and a new post may not have one.
+  const newest = posts.find((post) => post.hasImage)?.slug;
+  if (!newest) throw new Error(`No post with an image in ${locale}`);
 
   test.describe(`Blog in ${locale}`, () => {
     test("lists every post, newest first", async ({ page }) => {
@@ -17,8 +21,16 @@ for (const locale of locales) {
         page.getByRole("heading", { level: 1, name: blog.opening.heading }),
       ).toBeVisible();
       const items = page.locator("li[data-slug]");
-      await expect(items).toHaveCount(postCount);
-      await expect(items.first()).toHaveAttribute("data-slug", newest);
+      await expect(items).toHaveCount(posts.length);
+      const slugs = await items.evaluateAll((all) =>
+        all.map((item) => item.getAttribute("data-slug")),
+      );
+      expect([...slugs].sort()).toEqual(posts.map((post) => post.slug).sort());
+      // Compares dates, not slugs: posts from the same day can be in any order.
+      const times = slugs.map(
+        (slug) => posts.find((post) => post.slug === slug)?.time,
+      );
+      expect(times).toEqual(posts.map((post) => post.time));
     });
 
     test("the category filter shows only that category", async ({ page }) => {
@@ -28,12 +40,12 @@ for (const locale of locales) {
         .getByRole("button", { name: blog.categories["ai-engineering"] })
         .click();
       const visible = page.locator("li[data-slug]:visible");
-      await expect(visible).toHaveCount(4);
+      await expect(visible).toHaveCount(aiPosts.length);
       for (const item of await visible.all()) {
         await expect(item).toHaveAttribute("data-category", "ai-engineering");
       }
       await filter.getByRole("button", { name: blog.allCategories }).click();
-      await expect(visible).toHaveCount(postCount);
+      await expect(visible).toHaveCount(posts.length);
     });
 
     test("the chosen category survives Back and a language switch", async ({
@@ -44,16 +56,16 @@ for (const locale of locales) {
         .getByRole("button", { name: blog.categories["ai-engineering"] })
         .click();
       const visible = page.locator("li[data-slug]:visible");
-      await expect(visible).toHaveCount(4);
+      await expect(visible).toHaveCount(aiPosts.length);
       await visible.first().getByRole("link").click();
       await expect(page.locator(".end")).toBeVisible();
       await page.goBack();
-      await expect(visible).toHaveCount(4);
+      await expect(visible).toHaveCount(aiPosts.length);
 
       const other = locale === "he" ? "en" : "he";
       await page.locator(`[data-language-switch="${other}"]`).click();
       await expect(page).toHaveURL(new RegExp(`/${other}/blog/?\\?category=`));
-      await expect(visible).toHaveCount(4);
+      await expect(visible).toHaveCount(aiPosts.length);
       await expect(
         page.getByRole("button", {
           name: getTexts(other).blog.categories["ai-engineering"],
