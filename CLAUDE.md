@@ -59,9 +59,9 @@ This is what exists now; it will grow.
 - Never commit or push to `main` (it is protected).
 - Branch names start with `feat/`, `fix/`, `chore/` or `docs/`.
 - Commit messages follow Conventional Commits, e.g. `docs: add CLAUDE.md`.
-- Run `npm run format:check`, `npm run lint`, `npm run build` and `npm run test:e2e` before pushing; all must pass. CI runs the same checks on the PR.
-- After pushing, wait for CI with `gh pr checks --watch` and fix any failure before reporting.
+- Before pushing, run only `npm run format:check`, `npm run lint` and the tests for what you're building, e.g. `npm run test:e2e -- about`. For changes only to `README.md`, `CLAUDE.md` or `docs/`, run only `npm run format:check`. Never run the full test set locally: CI does that on every PR.
 - Open the PR with `gh pr create`, with a What / Why / How checked / Docs description.
+- After opening the PR, wait for CI with `gh pr checks --watch`. If it's red, fix it and push again. Say the PR is ready only when CI is green.
 - Never merge PRs.
 
 ## Code conventions

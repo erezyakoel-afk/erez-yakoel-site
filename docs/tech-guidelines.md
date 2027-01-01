@@ -21,26 +21,28 @@ Claude Code's own rules are in `CLAUDE.md`. The requirements are in `docs/requir
 
 ## The change cycle (one issue, one branch, one PR)
 
-| #   | Step                                           | Command or place                                                            |
-| --- | ---------------------------------------------- | --------------------------------------------------------------------------- |
-| 1   | Start from an up-to-date main                  | `git switch main`, then `git pull --prune`                                  |
-| 2   | Install tools if `package.json` changed        | `npm install`                                                               |
-| 3   | Start Claude Code fresh                        | `claude`, or `/clear` in an open session                                    |
-| 4   | Give it one issue                              | "Work on issue #N ..."                                                      |
-| 5   | Review its plan; say OK or correct it          | Claude Code                                                                 |
-| 6   | It creates a branch                            | `feat/...`, `fix/...`, `chore/...` or `docs/...`                            |
-| 7   | It changes the files; review the diff          | Claude Code, VS Code                                                        |
-| 8   | It checks formatting, lint, build and tests    | `npm run format:check`, `npm run lint`, `npm run build`, `npm run test:e2e` |
-| 9   | It commits                                     | Conventional Commits, e.g. `feat: add language switch`                      |
-| 10  | It pushes the branch                           | `git push -u origin <branch>`                                               |
-| 11  | It opens the PR, with "Closes #N"              | `gh pr create`                                                              |
-| 12  | Review the PR on GitHub; comment if needed     | PR page, Files changed                                                      |
-| 13  | Fixes go as new commits on the same branch     | Claude Code                                                                 |
-| 14  | CI is green and all conversations are resolved | PR page                                                                     |
-| 15  | Merge                                          | **Squash and merge** (only Erez merges)                                     |
-| 16  | GitHub closes the issue and deletes the branch | automatic                                                                   |
-| 17  | Back to main and update                        | `git switch main`, then `git pull --prune`                                  |
-| 18  | Delete the local branch                        | `git branch -D <branch>` (capital D, because squash gives a new commit ID)  |
+| #   | Step                                           | Command or place                                                           |
+| --- | ---------------------------------------------- | -------------------------------------------------------------------------- |
+| 1   | Start from an up-to-date main                  | `git switch main`, then `git pull --prune`                                 |
+| 2   | Install tools if `package.json` changed        | `npm install`                                                              |
+| 3   | Start Claude Code fresh                        | `claude`, or `/clear` in an open session                                   |
+| 4   | Give it one issue                              | "Work on issue #N ..."                                                     |
+| 5   | Review its plan; say OK or correct it          | Claude Code                                                                |
+| 6   | It creates a branch                            | `feat/...`, `fix/...`, `chore/...` or `docs/...`                           |
+| 7   | It changes the files; review the diff          | Claude Code, VS Code                                                       |
+| 8   | It checks formatting, lint and related tests   | `npm run format:check`, `npm run lint`, `npm run test:e2e -- <page>`       |
+| 9   | It commits                                     | Conventional Commits, e.g. `feat: add language switch`                     |
+| 10  | It pushes the branch                           | `git push -u origin <branch>`                                              |
+| 11  | It opens the PR and waits until CI is green    | `gh pr create` with "Closes #N", `gh pr checks --watch`                    |
+| 12  | Review the PR on GitHub; comment if needed     | PR page, Files changed                                                     |
+| 13  | Fixes go as new commits on the same branch     | Claude Code                                                                |
+| 14  | CI is green and all conversations are resolved | PR page                                                                    |
+| 15  | Merge                                          | **Squash and merge** (only Erez merges)                                    |
+| 16  | GitHub closes the issue and deletes the branch | automatic                                                                  |
+| 17  | Back to main and update                        | `git switch main`, then `git pull --prune`                                 |
+| 18  | Delete the local branch                        | `git branch -D <branch>` (capital D, because squash gives a new commit ID) |
+
+In step 8, changes only to `README.md`, `CLAUDE.md` or `docs/` need only the format check. The full test set runs only in CI.
 
 A "Decide:" issue with no code is closed with `gh issue close N --comment "Decided: ..."`.
 
