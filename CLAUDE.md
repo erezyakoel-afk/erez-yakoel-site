@@ -15,6 +15,7 @@ Bilingual personal mentoring website for Erez Yakoel.
 - `npm run preview`: serve the built site locally
 - `npm run format`: format the whole repo with Prettier; `npm run format:check` only reports
 - `npm run lint`: check the code with ESLint (recommended rules only)
+- `npx wrangler deploy --dry-run`: check the Cloudflare config against the built site, without logging in or uploading. Run it after changing `wrangler.jsonc` or updating wrangler
 - `npm run test:e2e`: build the site, serve it on port 4322 and run the Playwright tests against it. Needs `npx playwright install --only-shell chromium` once, and again after a Playwright update
 
 ## Structure
@@ -32,12 +33,13 @@ This is what exists now; it will grow.
 - `tests/e2e/`: Playwright end-to-end tests; the settings are in `playwright.config.ts`
 - `src/content/blog/`: the blog posts, one Markdown file per post per language (`he/<slug>.md`, `en/<slug>.md`, same slug in both) and their images in `images/`. `src/content.config.ts` defines the front matter: title, summary, category, date, LinkedIn link, optional image with its `imageAlt`, `translated`, optional `hidden`. A post without an image shows a plum card with its category
 - `src/markdown/`: the Markdown setup used by `astro.config.mjs`. `external-links.ts` makes links in posts that leave the site open in a new tab
-- `public/`: static files served as they are (favicons)
+- `public/`: static files served as they are (favicons), and `_headers`, which Cloudflare reads: it sends `X-Robots-Tag: noindex` only on `workers.dev` addresses
+- `wrangler.jsonc`: the Cloudflare Workers config. It serves `dist/` as static assets, with no Astro adapter and no Worker code. Cloudflare builds and deploys from GitHub; never log in, deploy, or add tokens or account IDs to the repo
 - `.claude/hooks/`: scripts that `.claude/settings.json` runs around every Claude edit: `block-env.js` blocks `.env` files (except `.env.example`), `format.js` runs the installed Prettier on the edited file
 - `.claude/skills/add-page/`: the procedure for adding a page in both languages. Follow it for every new page except the 404 page, which Astro needs as one file outside `[locale]/`, and update it when the procedure changes
 - `.github/workflows/ci.yml`: CI; on every PR and push to `main` it runs `npm ci`, `format:check`, `lint`, `build` and `test:e2e`, and uploads the Playwright report and traces only if a test fails. Pin every action to a full commit SHA, with the version in a comment
 - `.github/dependabot.yml`: weekly update PRs for npm packages and GitHub Actions
-- `.nvmrc`: the Node version, used by nvm and by CI
+- `.nvmrc`: the Node version, used by nvm, by CI and by Cloudflare's build
 
 ## Way of working
 

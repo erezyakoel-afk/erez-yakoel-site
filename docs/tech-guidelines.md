@@ -16,7 +16,7 @@ Claude Code's own rules are in `CLAUDE.md`. The requirements are in `docs/requir
 | Code and docs                        | GitHub repo `erez-yakoel-site` (public)         |
 | Backlog                              | GitHub Issues                                   |
 | Phases                               | GitHub Milestones ("Phase 1: Home page" and on) |
-| Built site (`dist/`)                 | Never in Git; the host builds it from `main`    |
+| Built site (`dist/`)                 | Never in Git; Cloudflare builds it from `main`  |
 | Secrets, `.env` files, contact leads | Never in Git                                    |
 
 ## The change cycle (one issue, one branch, one PR)
@@ -108,6 +108,28 @@ CI blocks a merge only once it is required. Erez does this once, after the CI PR
 For security, CI has read-only access and no secrets, and every action is pinned to a full commit SHA, because a tag can be moved to other code.
 
 **Dependabot** (`.github/dependabot.yml`) checks weekly for new versions of npm packages and GitHub Actions, and opens PRs. Small npm updates come together in one PR; each major version gets its own. Review and merge them like any other PR. If a Prettier update fails `format:check`, run `npm run format` on that branch.
+
+## Hosting
+
+The site is hosted on **Cloudflare Workers** with static assets, on the free plan: Cloudflare only serves the files in `dist/`, and no code of ours runs there. Workers was chosen over Cloudflare Pages because new development goes there, and it can also run the contact form code later.
+
+- **Config:** `wrangler.jsonc` has the Worker's name and the folder to serve. **Wrangler** is Cloudflare's command-line tool. It is pinned to an exact version, and Cloudflare's build uses that version.
+- **Deploys:** once the repo is connected, every merge to `main` is built and deployed by Cloudflare. No manual steps.
+- **Previews:** if preview builds are on, every other branch gets its own address. These addresses are public: anyone with the link can open them.
+- **Test address:** until launch the site is at `erez-yakoel-site.<account subdomain>.workers.dev`. It is public too, but `public/_headers` sends `X-Robots-Tag: noindex` there, so search engines don't list it. The rule matches only `workers.dev` addresses, so erezyakoel.com is not affected.
+- **Node version:** Cloudflare reads it from `.nvmrc`, like CI.
+- **Check without deploying:** `npm run build`, then `npx wrangler deploy --dry-run`. It needs no login and uploads nothing.
+
+Erez connects the repo once, in the Cloudflare dashboard, with these settings:
+
+| Setting           | Value                                             |
+| ----------------- | ------------------------------------------------- |
+| Worker name       | `erez-yakoel-site` (the same as `wrangler.jsonc`) |
+| Production branch | `main`                                            |
+| Build command     | `npm run build`                                   |
+| Deploy command    | `npx wrangler deploy` (the default)               |
+
+Tokens and account IDs stay in Cloudflare, never in the repo.
 
 ## Working with Claude Code
 

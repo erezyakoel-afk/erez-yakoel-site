@@ -114,7 +114,7 @@ Chosen in the design step (#37): "Plum and gold", with plum tones taken from the
 - **NFR-11 SEO and sharing.** Every page has a title, description and social preview image, correct language and direction tags, and links between its two language versions. The site has a sitemap.
 - **NFR-12 Independence.** Erez owns the code, content, history and domain, and the site can move to another host without a rewrite. The live site needs no AI tool to run; AI is used only in the post import step (FR-9).
 - **NFR-13 Room to grow.** The structure allows the growth listed under Later without a rebuild. Nothing for it is built now.
-- **NFR-14 Rollout.** The first release is built and tested on Erez's local machine; the public launch follows once the domain is bought.
+- **NFR-14 Rollout.** The first release is built and tested on Erez's local machine and on a free Cloudflare test address that search engines don't index. At the public launch, the site is connected to its domain, erezyakoel.com.
 
 ## Next version
 
@@ -147,4 +147,4 @@ No open questions remain. Tech decisions to make next, one at a time, each with 
 - [x] Choose how LinkedIn posts are imported (FR-9 to FR-11): Erez adds new posts to his Google Sheet; Claude drafts the title, summary, category and translation, and fetches the image (#11, #52)
 - [ ] Choose where leads are stored and how they are backed up (FR-18, NFR-8)
 - [ ] Choose the design tool: Claude Design is Erez's first thought, other options are open (FR-6, FR-13, FR-14)
-- [ ] Choose hosting and the domain (NFR-1 to NFR-3, NFR-14)
+- [x] Choose hosting and the domain (NFR-1 to NFR-3, NFR-14): Cloudflare Workers with static assets, on the free plan. The domain is erezyakoel.com, bought at Cloudflare and connected only at launch (#14)

@@ -1,0 +1,3 @@
+# Keeps the Cloudflare test and preview addresses out of search engines. Other domains don't match.
+https://:worker.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex
