@@ -1,0 +1,8 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Also the first part of the test address: <name>.<account subdomain>.workers.dev
+  "name": "erez-yakoel-site",
+  "compatibility_date": "2026-12-31",
+  // Static files only: no "main", so there is no Worker code.
+  "assets": { "directory": "./dist" },
+}

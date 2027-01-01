@@ -5,6 +5,8 @@ test-results/
 playwright-report/
 # generated types
 .astro/
+# Wrangler's local working folder
+.wrangler/
 
 # dependencies
 node_modules/
