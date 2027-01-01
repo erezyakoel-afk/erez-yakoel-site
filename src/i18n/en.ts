@@ -1,3 +1,4 @@
+import type { CategoryId } from "./categories";
 import type { Texts } from "./he";
 
 // A text missing here, or missing in he.ts, is a type error.
@@ -7,6 +8,7 @@ export const en: Texts = {
     home: "Home",
     mentoring: "Mentoring",
     testimonials: "Testimonials",
+    blog: "Blog",
   },
   buttons: {
     bookCall: "Book an intro call",
@@ -15,6 +17,7 @@ export const en: Texts = {
     allTestimonials: "All testimonials",
     showMore: "Show more",
     showLess: "Show less",
+    allPosts: "All posts",
   },
   home: {
     title: "Erez Yakoel",
@@ -91,7 +94,6 @@ export const en: Texts = {
     },
     blog: {
       heading: "Thoughts on leadership",
-      placeholder: "Blog posts will appear here",
     },
     cta: {
       heading: "Ready to talk?",
@@ -273,5 +275,26 @@ export const en: Texts = {
       heading: "In their own words.",
       intro: "From people I've mentored, from team leads to VPs.",
     },
+  },
+  blog: {
+    opening: {
+      heading: "Thoughts on leadership.",
+      intro:
+        "Posts on management, leadership and growth, from what I write on LinkedIn.",
+    },
+    allCategories: "All",
+    filterLabel: "Filter by category",
+    // {minutes} is replaced with the number.
+    readingTime: "{minutes} min read",
+    original: "Read the original on LinkedIn",
+    translated: "Translated from Hebrew",
+    back: "All posts",
+    // One name per id in categories.ts.
+    categories: {
+      leadership: "Leadership",
+      "managing-people": "Managing people",
+      "personal-growth": "Personal growth",
+      "ai-engineering": "AI & engineering",
+    } satisfies Record<CategoryId, string>,
   },
 };

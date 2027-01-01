@@ -1,3 +1,5 @@
+import type { CategoryId } from "./categories";
+
 interface KeyNumber {
   value: string;
   label: string;
@@ -41,6 +43,7 @@ export const he = {
     home: "בית",
     mentoring: "מנטורינג",
     testimonials: "המלצות",
+    blog: "בלוג",
   },
   buttons: {
     bookCall: "לקביעת שיחת היכרות",
@@ -49,6 +52,7 @@ export const he = {
     allTestimonials: "לכל ההמלצות",
     showMore: "הצגת עוד",
     showLess: "הצגת פחות",
+    allPosts: "לכל הפוסטים",
   },
   home: {
     title: "ארז יקואל",
@@ -124,7 +128,6 @@ export const he = {
     },
     blog: {
       heading: "מחשבות על הובלה",
-      placeholder: "כאן יופיעו פוסטים מהבלוג",
     },
     cta: {
       heading: "מוכנים לשיחה?",
@@ -304,6 +307,26 @@ export const he = {
       heading: "במילים שלהם.",
       intro: "מאנשים שליוויתי, מראשי צוותים ועד סמנכ״לים.",
     },
+  },
+  blog: {
+    opening: {
+      heading: "מחשבות על הובלה.",
+      intro: "פוסטים על ניהול, הובלה וצמיחה, מתוך מה שאני כותב בלינקדאין.",
+    },
+    allCategories: "הכול",
+    filterLabel: "סינון לפי קטגוריה",
+    // {minutes} is replaced with the number.
+    readingTime: "{minutes} דק׳ קריאה",
+    original: "לפוסט המקורי בלינקדאין",
+    translated: "תורגם מאנגלית",
+    back: "לכל הפוסטים",
+    // One name per id in categories.ts.
+    categories: {
+      leadership: "מנהיגות",
+      "managing-people": "ניהול אנשים",
+      "personal-growth": "צמיחה אישית",
+      "ai-engineering": "AI והנדסה",
+    } satisfies Record<CategoryId, string>,
   },
 };
 

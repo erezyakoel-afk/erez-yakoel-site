@@ -102,7 +102,7 @@ for (const locale of locales) {
     });
 
     // Around the width where the header links move to their own row.
-    for (const width of [360, 640, 671, 672]) {
+    for (const width of [360, 640, 735, 736]) {
       test(`the language switch is beside the name at ${width} px`, async ({
         page,
       }) => {

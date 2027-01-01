@@ -1,8 +1,10 @@
 // @ts-check
 import { defineConfig, fontProviders } from "astro/config";
+import { markdownProcessor } from "./src/markdown/external-links.ts";
 
 // https://astro.build/config
 export default defineConfig({
+  markdown: { processor: markdownProcessor },
   i18n: {
     locales: ["he", "en"],
     defaultLocale: "he",

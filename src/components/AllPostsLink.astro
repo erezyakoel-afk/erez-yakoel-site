@@ -1,0 +1,66 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { getDirection, getTexts, type Locale } from "../i18n";
+import Icon from "./Icon.astro";
+
+// The link from a post back to the blog list.
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+// The arrow points back, against the reading direction.
+const arrow = getDirection(locale) === "rtl" ? "arrow-right" : "arrow-left";
+---
+
+<a href={getRelativeLocaleUrl(locale, "blog")} data-all-posts>
+  <Icon name={arrow} size="small" />
+  {getTexts(locale).blog.back}
+</a>
+
+<script>
+  const withoutEndSlash = (path: string) => path.replace(/\/$/, "");
+
+  // True when the visitor came here from the list this link opens, and can go back to it.
+  function cameFromList(link: HTMLAnchorElement): boolean {
+    if (!document.referrer) return false;
+    const from = new URL(document.referrer);
+    const canGoBack =
+      "navigation" in window ? navigation.canGoBack : history.length > 1;
+    return (
+      canGoBack &&
+      from.origin === location.origin &&
+      withoutEndSlash(from.pathname) === withoutEndSlash(link.pathname)
+    );
+  }
+
+  // Going back keeps the list's scroll position and filter. Otherwise this is a normal link.
+  for (const link of document.querySelectorAll<HTMLAnchorElement>(
+    "[data-all-posts]",
+  )) {
+    link.addEventListener("click", (event) => {
+      // Leave "open in a new tab" or "in a new window" to the browser.
+      const newTab =
+        event.ctrlKey || event.metaKey || event.shiftKey || event.altKey;
+      if (newTab || !cameFromList(link)) return;
+      event.preventDefault();
+      // Browsers without the Navigation API can't tell if there is a page to go back to.
+      // If this page is still here after a moment, open the list normally.
+      const timer = setTimeout(() => location.assign(link.href), 500);
+      addEventListener("pagehide", () => clearTimeout(timer), { once: true });
+      history.back();
+    });
+  }
+</script>
+
+<style>
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    inline-size: fit-content;
+    min-block-size: 2.75rem;
+    font-size: var(--text-small);
+    font-weight: 600;
+  }
+</style>

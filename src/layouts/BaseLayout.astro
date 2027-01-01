@@ -19,12 +19,10 @@ const links = [
   { page: "about", label: buttons.aboutErez },
   { page: "mentoring", label: nav.mentoring },
   { page: "testimonials", label: nav.testimonials },
+  { page: "blog", label: nav.blog },
 ];
-const currentPage = Astro.url.pathname
-  .split("/")
-  .slice(2)
-  .filter(Boolean)
-  .join("/");
+// A post page marks "blog" as the current section.
+const currentPage = Astro.url.pathname.split("/").filter(Boolean)[1] ?? "";
 ---
 
 <!doctype html>
@@ -114,15 +112,15 @@ const currentPage = Astro.url.pathname
     font-size: var(--text-small);
   }
 
-  /* On narrow screens the links move below the name and the language switch. From 42rem all fit on one row. */
-  @media (width < 42rem) {
+  /* On narrow screens the links move below the name and the language switch. From 46rem all fit on one row. */
+  @media (width < 46rem) {
     nav {
       order: 1;
       flex-basis: 100%;
     }
   }
 
-  @media (width >= 42rem) {
+  @media (width >= 46rem) {
     nav {
       margin-inline-start: auto;
     }
