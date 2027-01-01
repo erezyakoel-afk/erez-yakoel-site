@@ -55,6 +55,7 @@ This is what exists now; it will grow.
 - Branch names start with `feat/`, `fix/`, `chore/` or `docs/`.
 - Commit messages follow Conventional Commits, e.g. `docs: add CLAUDE.md`.
 - Run `npm run format:check`, `npm run lint`, `npm run build` and `npm run test:e2e` before pushing; all must pass. CI runs the same checks on the PR.
+- After pushing, wait for CI with `gh pr checks --watch` and fix any failure before reporting.
 - Open the PR with `gh pr create`, with a What / Why / How checked description.
 - Never merge PRs.
 
