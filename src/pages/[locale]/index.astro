@@ -1,12 +1,13 @@
 ---
 import ButtonLink from "../../components/ButtonLink.astro";
 import CtaPanel from "../../components/CtaPanel.astro";
-import Placeholder from "../../components/Placeholder.astro";
+import PostCard from "../../components/PostCard.astro";
 import PointList from "../../components/PointList.astro";
 import Portrait from "../../components/Portrait.astro";
 import TestimonialCard from "../../components/TestimonialCard.astro";
 import TrackSummary from "../../components/TrackSummary.astro";
 import { getLocalePaths, getTexts } from "../../i18n";
+import { getPosts } from "../../i18n/blog";
 import { testimonials as allTestimonials } from "../../i18n/testimonials";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
@@ -15,6 +16,9 @@ export const getStaticPaths = getLocalePaths;
 const { locale } = Astro.params;
 const { buttons, home } = getTexts(locale);
 const { hero, approach, tracks, about, testimonials, blog } = home;
+
+// The newest posts.
+const latestPosts = (await getPosts(locale)).slice(0, 3);
 
 // The first word of the promise gets the gold underline.
 const [firstWord, ...otherWords] = hero.promise.split(" ");
@@ -93,7 +97,7 @@ const pointIcons = ["network", "chart-line", "target"] as const;
     </div>
   </section>
 
-  <section class="wrap later testimonials">
+  <section class="wrap later">
     <h2>{testimonials.heading}</h2>
     <ul class="quotes">
       {allTestimonials.slice(0, 3).map((testimonial) => (
@@ -112,7 +116,23 @@ const pointIcons = ["network", "chart-line", "target"] as const;
 
   <section class="wrap later">
     <h2>{blog.heading}</h2>
-    <Placeholder label={blog.placeholder} icon="pen-line" />
+    <ul class="posts">
+      {latestPosts.map((post) => (
+        <li>
+          <PostCard
+            locale={locale}
+            post={post}
+            sizes="(width >= 70rem) 22rem, (width >= 48rem) 31vw, 100vw"
+          />
+        </li>
+      ))}
+    </ul>
+    <ButtonLink
+      locale={locale}
+      label={buttons.allPosts}
+      page="blog"
+      variant="second"
+    />
   </section>
 
   <CtaPanel locale={locale} />
@@ -218,10 +238,6 @@ const pointIcons = ["network", "chart-line", "target"] as const;
     line-height: 1.45;
   }
 
-  .testimonials {
-    justify-items: start;
-  }
-
   .quotes {
     display: grid;
     gap: clamp(1rem, 0.8rem + 0.87vw, 1.5rem);
@@ -229,8 +245,21 @@ const pointIcons = ["network", "chart-line", "target"] as const;
 
   .later {
     display: grid;
+    justify-items: start;
     gap: clamp(1.5rem, 1.3rem + 0.87vw, 2rem);
     padding-block-end: calc(var(--section-space) * 0.8);
+  }
+
+  .posts {
+    display: grid;
+    justify-self: stretch;
+    gap: clamp(1rem, 0.8rem + 0.87vw, 1.5rem);
+  }
+
+  @media (width >= 48rem) {
+    .posts {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
 
   /* Very narrow phones, or large text: three columns would make the numbers collide. */

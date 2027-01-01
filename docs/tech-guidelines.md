@@ -7,7 +7,7 @@ Claude Code's own rules are in `CLAUDE.md`. The requirements are in `docs/requir
 
 - **Astro** (static site), **TypeScript** in strict mode, Node 26 (via nvm; the version is in `.nvmrc`), npm.
 - Hebrew (default, right-to-left) and English: URLs `/he/...` and `/en/...`; `/` redirects to the saved language, or Hebrew.
-- All visible text is in `src/i18n/he.ts` and `src/i18n/en.ts`, except the testimonials, which are in `src/i18n/testimonials.ts`. A text missing in one language fails the build.
+- All visible text is in `src/i18n/he.ts` and `src/i18n/en.ts`, except the testimonials, which are in `src/i18n/testimonials.ts`, and the blog posts, which are Markdown files in `src/content/blog/` (one per post per language). A text missing in one language fails the build.
 
 ## Where things live
 

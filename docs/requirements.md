@@ -78,7 +78,7 @@ Chosen in the design step (#37): "Plum and gold", with plum tones taken from the
 - **FR-9** New posts come from LinkedIn. Erez lists the post URLs in a settings file and starts one short step: one command, or a one-line request to Claude Code, with no back-and-forth. The step reads the post's text and image and fills in the title, summary, category and the other language. The title is often inside the image, so it comes from the image, the post text, or Erez.
 - **FR-10** An imported post goes live only after Erez approves it, and the site then rebuilds. A post can be edited, re-categorized or hidden on the site without changing it on LinkedIn.
 - **FR-11** When a post is imported again, Erez is asked whether to keep the old or the new version.
-- **FR-12** The blog lists posts newest first, with reading time and a category dropdown filter. Categories come from a list Erez can add to.
+- **FR-12** The blog lists posts newest first, with reading time and a category filter. Categories come from a list Erez can add to.
 
 **Design control**
 

@@ -1,0 +1,145 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { render } from "astro:content";
+import CtaPanel from "../../../components/CtaPanel.astro";
+import Icon from "../../../components/Icon.astro";
+import PostImage from "../../../components/PostImage.astro";
+import { getTexts, locales } from "../../../i18n";
+import {
+  formatDate,
+  getPosts,
+  getReadingMinutes,
+  getSlug,
+} from "../../../i18n/blog";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const locale of locales) {
+    for (const post of await getPosts(locale)) {
+      paths.push({ params: { locale, slug: getSlug(post) }, props: { post } });
+    }
+  }
+  return paths;
+}
+
+const { locale } = Astro.params;
+const { post } = Astro.props;
+const { blog } = getTexts(locale);
+const { title, category, date, linkedinUrl, translated } = post.data;
+const { Content } = await render(post);
+---
+
+<BaseLayout locale={locale} title={title}>
+  <article class="wrap">
+    <a class="back" href={getRelativeLocaleUrl(locale, "blog")}>
+      <Icon
+        name={locale === "he" ? "arrow-right" : "arrow-left"}
+        size="small"
+      />
+      {blog.back}
+    </a>
+    <header>
+      <p class="category">{blog.categories[category]}</p>
+      <h1>{title}</h1>
+      <p class="meta">
+        <time datetime={date.toISOString().slice(0, 10)}>
+          {formatDate(date, locale)}
+        </time>
+        <span aria-hidden="true">·</span>
+        <span>
+          {blog.readingTime.replace(
+            "{minutes}",
+            String(getReadingMinutes(post)),
+          )}
+        </span>
+        {translated && (
+          <>
+            <span aria-hidden="true">·</span>
+            <span>{blog.translated}</span>
+          </>
+        )}
+      </p>
+    </header>
+    <div class="image">
+      <PostImage
+        locale={locale}
+        post={post}
+        widths={[600, 1200]}
+        sizes="(width >= 48rem) 45rem, 100vw"
+        shape="full"
+      />
+    </div>
+    <div class="body">
+      <Content />
+    </div>
+    <p class="original">
+      <a href={linkedinUrl} rel="noopener">
+        {blog.original}
+      </a>
+    </p>
+  </article>
+
+  <CtaPanel locale={locale} />
+</BaseLayout>
+
+<style>
+  article {
+    display: grid;
+    gap: clamp(1.25rem, 1.1rem + 0.65vw, 1.75rem);
+    max-inline-size: 45rem;
+    padding-block: 1rem var(--section-space);
+  }
+
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    inline-size: fit-content;
+    min-block-size: 2.75rem;
+    font-size: var(--text-small);
+    font-weight: 600;
+  }
+
+  header {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  header p {
+    margin: 0;
+  }
+
+  .category {
+    color: var(--color-bronze);
+    font-weight: 600;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: var(--text-small);
+  }
+
+  .image {
+    overflow: hidden;
+    border-radius: var(--radius-card);
+  }
+
+  .body :global(p) {
+    margin-block: 0 1.1em;
+  }
+
+  /* Links and handles from LinkedIn are long words. */
+  .body {
+    overflow-wrap: anywhere;
+  }
+
+  .original {
+    margin: 0;
+    padding-block-start: 1.25rem;
+    border-block-start: 1px solid var(--color-disabled);
+    font-weight: 600;
+  }
+</style>

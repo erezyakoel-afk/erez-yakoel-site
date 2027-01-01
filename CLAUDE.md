@@ -22,14 +22,15 @@ Bilingual personal mentoring website for Erez Yakoel.
 This is what exists now; it will grow.
 
 - `src/pages/`: pages, where each file becomes a route. `index.astro` only redirects `/` to the saved language, or to Hebrew
-- `src/pages/[locale]/`: the real pages; each file builds both `/he/...` and `/en/...`. `index.astro` is Home, `about.astro` is About, `mentoring.astro` is Mentoring, `testimonials.astro` is Testimonials
-- `src/i18n/`: all visible text (`he.ts`, `en.ts`) and language helpers. `he.ts` defines the type that `en.ts` must match. `testimonials.ts` holds the testimonials, each with its role (always in English) and its quote in both languages
+- `src/pages/[locale]/`: the real pages; each file builds both `/he/...` and `/en/...`. `index.astro` is Home, `about.astro` is About, `mentoring.astro` is Mentoring, `testimonials.astro` is Testimonials, `blog/index.astro` is the blog list and `blog/[slug].astro` is one post
+- `src/i18n/`: all visible text (`he.ts`, `en.ts`) and language helpers. `he.ts` defines the type that `en.ts` must match. `testimonials.ts` holds the testimonials, each with its role (always in English) and its quote in both languages. `categories.ts` lists the blog categories and their icons (names are in `he.ts`/`en.ts`); `blog.ts` reads the posts
 - `src/layouts/`: page layouts; `BaseLayout.astro` sets `lang`, `dir`, the title and the font, and includes the header (navigation and language switch) and the footer. When a page is added, add it to `links` there
-- `src/components/`: reusable components. `Placeholder.astro` marks content a later phase will add; `ButtonLink.astro` is disabled until it gets a `page`, so add `page` when the target page is built; `Icon.astro` draws a decorative icon. `Portrait.astro`, `PointList.astro` (with icons, or numbered steps), `TrackSummary.astro`, `TestimonialCard.astro` and `CtaPanel.astro` are shared between pages
+- `src/components/`: reusable components. `Placeholder.astro` marks content a later phase will add; `ButtonLink.astro` is disabled until it gets a `page`, so add `page` when the target page is built; `Icon.astro` draws a decorative icon. `Portrait.astro`, `PointList.astro` (with icons, or numbered steps), `TrackSummary.astro`, `TestimonialCard.astro`, `PostCard.astro`, `PostImage.astro` and `CtaPanel.astro` are shared between pages
 - `src/styles/global.css`: the design settings (colors, sizes, spacing) as CSS variables, and the base styles. Change the look here, and use the variables in components
 - `src/icons/`: the Lucide icons as inline SVG shapes, with their license. Add icons here, not as a dependency
 - `src/assets/`: images that Astro optimizes, and the self-hosted Assistant font with its license (set up in `astro.config.mjs`). Strip all metadata from a photo before adding it
 - `tests/e2e/`: Playwright end-to-end tests; the settings are in `playwright.config.ts`
+- `src/content/blog/`: the blog posts, one Markdown file per post per language (`he/<slug>.md`, `en/<slug>.md`, same slug in both) and their images in `images/`. `src/content.config.ts` defines the front matter: title, summary, category, date, LinkedIn link, optional image with its `imageAlt`, `translated`, optional `hidden`. A post without an image shows a plum card with its category
 - `public/`: static files served as they are (favicons)
 - `.claude/hooks/`: scripts that `.claude/settings.json` runs around every Claude edit: `block-env.js` blocks `.env` files (except `.env.example`), `format.js` runs the installed Prettier on the edited file
 - `.claude/skills/add-page/`: the procedure for adding a page in both languages. Follow it for every new page except the 404 page, which Astro needs as one file outside `[locale]/`, and update it when the procedure changes
@@ -59,7 +60,7 @@ This is what exists now; it will grow.
 ## Code conventions
 
 - TypeScript in strict mode; no `any` without a reason.
-- Never hard-code visible text in components. All text lives in `src/i18n/he.ts` and `src/i18n/en.ts`, except the testimonials, which are in `src/i18n/testimonials.ts`.
+- Never hard-code visible text in components. All text lives in `src/i18n/he.ts` and `src/i18n/en.ts`, except the testimonials, which are in `src/i18n/testimonials.ts`, and the blog posts, which are in `src/content/blog/`.
 - Use CSS logical properties (`margin-inline-start`, not `margin-left`) so RTL and LTR both work.
 - Ask before adding any dependency.
 
