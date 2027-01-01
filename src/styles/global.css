@@ -3,6 +3,7 @@
   /* Colors */
   --color-background: #ffffff;
   --color-tint: #f5f1f7; /* section background and number strip */
+  --color-frame: #ede4f2; /* behind post images */
   --color-ink: #2e2038; /* headings, and text on gold */
   --color-text: #54485c; /* body text */
   --color-plum: #4f3562; /* key numbers and emphasis */
