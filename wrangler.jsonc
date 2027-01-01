@@ -8,4 +8,6 @@
   // Explicit, so a deploy never switches off the test address or the preview addresses.
   "workers_dev": true,
   "preview_urls": true,
+  // Required by "wrangler preview", which builds the other branches, even when empty.
+  "previews": {},
 }
