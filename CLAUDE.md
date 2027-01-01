@@ -31,7 +31,7 @@ This is what exists now; it will grow.
 - `src/styles/global.css`: the design settings (colors, sizes, spacing) as CSS variables, and the base styles. Change the look here, and use the variables in components
 - `src/icons/`: the Lucide icons as inline SVG shapes, with their license. Add icons here, not as a dependency
 - `src/assets/`: images that Astro optimizes, and the self-hosted Assistant font with its license (set up in `astro.config.mjs`). Strip all metadata from a photo before adding it
-- `tests/e2e/`: Playwright end-to-end tests; the settings are in `playwright.config.ts`
+- `tests/e2e/`: Playwright end-to-end tests; the settings are in `playwright.config.ts`. `posts.ts` reads the blog posts' front matter, so the tests don't depend on how many posts there are
 - `tests/live/`: a few quick checks of the live site; the settings are in `playwright.live.config.ts`. CI on PRs doesn't run them
 - `src/content/blog/`: the blog posts, one Markdown file per post per language (`he/<slug>.md`, `en/<slug>.md`, same slug in both) and their images in `images/`. `src/content.config.ts` defines the front matter: title, summary, category, date, LinkedIn link, optional image with its `imageAlt`, `translated`, optional `hidden`. A post without an image shows a plum card with its category
 - `src/markdown/`: the Markdown setup used by `astro.config.mjs`. `external-links.ts` makes links in posts that leave the site open in a new tab
@@ -52,7 +52,7 @@ This is what exists now; it will grow.
 - Work only on the issue you were given. Don't build ahead into other features, even if the requirements mention them.
 - `docs/requirements.md` describes the full first release. The site is built in phases (GitHub milestones), so build only what the current issue asks. Where a page needs something from a later phase, leave a placeholder and say so.
 - If you notice something else that's needed, don't do it: suggest a new issue instead.
-- When a change affects the structure, commands or a decision, update CLAUDE.md and the docs in the same PR.
+- Before opening any PR, check `README.md`, `CLAUDE.md`, `docs/requirements.md` and `docs/tech-guidelines.md` for lines the change makes outdated, and fix them in the same PR. Add a "Docs" line to the PR description: what was updated, or "no docs affected".
 
 ## Git rules
 
@@ -61,7 +61,7 @@ This is what exists now; it will grow.
 - Commit messages follow Conventional Commits, e.g. `docs: add CLAUDE.md`.
 - Run `npm run format:check`, `npm run lint`, `npm run build` and `npm run test:e2e` before pushing; all must pass. CI runs the same checks on the PR.
 - After pushing, wait for CI with `gh pr checks --watch` and fix any failure before reporting.
-- Open the PR with `gh pr create`, with a What / Why / How checked description.
+- Open the PR with `gh pr create`, with a What / Why / How checked / Docs description.
 - Never merge PRs.
 
 ## Code conventions
