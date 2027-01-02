@@ -18,9 +18,11 @@ yarn-error.log*
 pnpm-debug.log*
 
 
-# environment variables
+# environment variables and Cloudflare's local secrets
 .env*
 !.env.example
+.dev.vars*
+!.dev.vars.example
 
 # macOS-specific files
 .DS_Store

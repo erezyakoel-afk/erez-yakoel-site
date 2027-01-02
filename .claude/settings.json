@@ -2,6 +2,18 @@
   "enabledPlugins": {
     "security-guidance@claude-plugins-official": true
   },
+  "permissions": {
+    "deny": [
+      "Read(.env*)",
+      "Read(!.env.example)",
+      "Read(.dev.vars*)",
+      "Read(!.dev.vars.example)",
+      "Edit(.env*)",
+      "Edit(!.env.example)",
+      "Edit(.dev.vars*)",
+      "Edit(!.dev.vars.example)"
+    ]
+  },
   "hooks": {
     "PreToolUse": [
       {

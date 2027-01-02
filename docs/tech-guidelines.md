@@ -11,13 +11,13 @@ Claude Code's own rules are in `CLAUDE.md`. The requirements are in `docs/requir
 
 ## Where things live
 
-| What                                 | Where                                           |
-| ------------------------------------ | ----------------------------------------------- |
-| Code and docs                        | GitHub repo `erez-yakoel-site` (public)         |
-| Backlog                              | GitHub Issues                                   |
-| Phases                               | GitHub Milestones ("Phase 1: Home page" and on) |
-| Built site (`dist/`)                 | Never in Git; Cloudflare builds it from `main`  |
-| Secrets, `.env` files, contact leads | Never in Git                                    |
+| What                                                 | Where                                           |
+| ---------------------------------------------------- | ----------------------------------------------- |
+| Code and docs                                        | GitHub repo `erez-yakoel-site` (public)         |
+| Backlog                                              | GitHub Issues                                   |
+| Phases                                               | GitHub Milestones ("Phase 1: Home page" and on) |
+| Built site (`dist/`)                                 | Never in Git; Cloudflare builds it from `main`  |
+| Secrets, `.env` and `.dev.vars` files, contact leads | Never in Git                                    |
 
 ## The change cycle (one issue, one branch, one PR)
 
@@ -156,12 +156,21 @@ The **Live site check** workflow (`.github/workflows/live-check.yml`) opens the 
 
 Hooks are scripts that Claude Code runs automatically. Ours are in `.claude/hooks/` and are switched on in `.claude/settings.json`.
 
-| Hook           | When                                 | What it does                                                               |
-| -------------- | ------------------------------------ | -------------------------------------------------------------------------- |
-| `block-env.js` | Before Claude edits or writes a file | Blocks `.env` and `.env.*`, except `.env.example`                          |
-| `format.js`    | After Claude edits or writes a file  | Formats that file with the Prettier in `node_modules/`; never downloads it |
+| Hook           | When                                 | What it does                                                                       |
+| -------------- | ------------------------------------ | ---------------------------------------------------------------------------------- |
+| `block-env.js` | Before Claude edits or writes a file | Blocks `.env` and `.dev.vars` files, except `.env.example` and `.dev.vars.example` |
+| `format.js`    | After Claude edits or writes a file  | Formats that file with the Prettier in `node_modules/`; never downloads it         |
 
 They cover Claude's edit and write tools, not shell commands or your own edits. For your own edits, run `npm run format`.
+
+## Secret files
+
+`.env` and `.dev.vars` (where Cloudflare's local tools keep secrets) hold **test values only**. Enter real keys in the Cloudflare dashboard, never in these files.
+
+- **Git** ignores both, except `.env.example` and `.dev.vars.example`, which hold no real values.
+- **Claude** is denied reading and editing them by the permission rules in `.claude/settings.json`. The `block-env.js` hook also blocks edits.
+
+This prevents accidents, but it isn't a wall. A script that opens the file itself, or a search of a whole folder such as `grep -r`, can still read it. Claude also sees the output of commands you run with `!`.
 
 ## Claude Code skills
 
