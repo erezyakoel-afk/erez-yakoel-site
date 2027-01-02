@@ -37,7 +37,7 @@ This is what exists now; it will grow.
 - `src/markdown/`: the Markdown setup used by `astro.config.mjs`. `external-links.ts` makes links in posts that leave the site open in a new tab
 - `public/`: static files served as they are (favicons), and `_headers`, which Cloudflare reads: it sends `X-Robots-Tag: noindex` only on `workers.dev` addresses
 - `wrangler.jsonc`: the Cloudflare Workers config. It serves `dist/` as static assets, with no Astro adapter and no Worker code. Cloudflare builds and deploys from GitHub; never log in, deploy, or add tokens or account IDs to the repo
-- `.claude/hooks/`: scripts that `.claude/settings.json` runs around every Claude edit: `block-env.js` blocks `.env` files (except `.env.example`), `format.js` runs the installed Prettier on the edited file
+- `.claude/hooks/`: scripts that `.claude/settings.json` runs around every Claude edit: `block-env.js` blocks `.env` and `.dev.vars` files (except `.env.example` and `.dev.vars.example`), `format.js` runs the installed Prettier on the edited file
 - `.claude/skills/add-page/`: the procedure for adding a page in both languages. Follow it for every new page except the 404 page, which Astro needs as one file outside `[locale]/`, and update it when the procedure changes
 - `.github/workflows/ci.yml`: CI; on every PR and push to `main` it runs `npm ci`, `format:check`, `lint`, `build` and `test:e2e`, and uploads the Playwright report and traces only if a test fails. Pin every action to a full commit SHA, with the version in a comment
 - `.github/workflows/live-check.yml`: runs `test:live` after each deploy of `main`, once a day and by hand. `.github/scripts/wait-for-deploy.sh` first waits for Cloudflare's check on the commit. The address is the GitHub repository variable `LIVE_URL`
@@ -80,7 +80,8 @@ This is what exists now; it will grow.
 
 ## Security
 
-- The repo is public. Never commit secrets, `.env` files or personal data such as contact-form leads.
+- The repo is public. Never commit secrets, `.env` or `.dev.vars` files, or personal data such as contact-form leads.
+- `.env` and `.dev.vars` files hold test values only; the owner enters real keys in the Cloudflare dashboard. Permission rules in `.claude/settings.json` stop Claude from reading or editing these files. Don't work around them.
 - Don't change git config.
 
 ## Docs
